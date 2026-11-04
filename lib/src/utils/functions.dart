@@ -92,6 +92,48 @@ Future<void> openWhatsApp(String phoneNumber) async {
   }
 }
 
+
+//? WhatsApp deep links (wa.me) accept text only, so when there are images
+//? they are shared with the text through the share sheet (WhatsApp target).
+Future<void> sendWhatsAppMessage({
+  required WidgetRef ref,
+  required String phoneNumber,
+  required String content,
+  List<String?> imagesUrls = const [],
+}) async {
+  final cleanNumber = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
+  final validUrls = imagesUrls
+      .where((url) => url != null && url.trim().isNotEmpty)
+      .cast<String>()
+      .toList();
+
+  if (validUrls.isEmpty) {
+    final whatsappUrl = Uri.parse(
+      'https://wa.me/$cleanNumber?text=${Uri.encodeComponent(content)}',
+    );
+    final launched = await launchUrl(
+      whatsappUrl,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!launched) throw 'Could not launch $whatsappUrl';
+    return;
+  }
+
+  final directory = await getTemporaryDirectory();
+  final dio = ref.read(dioProvider);
+  final files = <XFile>[];
+
+  for (var i = 0; i < validUrls.length; i++) {
+    final imagePath =
+        '${directory.path}/guest_${cleanNumber}_${DateTime.now().millisecondsSinceEpoch}_$i.png';
+    await dio.download(validUrls[i], imagePath);
+    files.add(XFile(imagePath));
+  }
+
+  await SharePlus.instance.share(ShareParams(text: content, files: files));
+}
+
+
 Future<void> sharePost({
   // required String title,
   // required String price,

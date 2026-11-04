@@ -307,5 +307,6 @@
     "choose_invitation_message_description" : "اختر رسالة لدعوتك",
     "qr_code" : "باركود دخول",
     "confirmation" : "تأكيد الحضور",
-    "decline" : "رفض"
+    "decline" : "رفض",
+    "sentry_test_crash" : "اختبار خطأ Sentry"
 }

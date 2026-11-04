@@ -6,8 +6,8 @@ Future<File?> pickImage() async {
 
   final pickedImage = await ImagePicker().pickImage(
     source: ImageSource.gallery,
-    maxWidth: 500,
-    imageQuality: 70,
+    // maxWidth: 500,
+    // imageQuality: 70,
   );
 
   if (pickedImage == null) {

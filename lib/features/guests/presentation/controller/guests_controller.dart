@@ -5,6 +5,7 @@ import 'package:kroot_app/features/event/domain/model/get_user_events/get_user_e
 import 'package:kroot_app/features/event/data/repositories/home_repositories.dart';
 import 'package:kroot_app/features/event/presentation/controller/home_controller.dart';
 import 'package:kroot_app/features/event/presentation/controller/contacts_controller/contacts_controller.dart';
+import 'package:kroot_app/features/guests/domain/model/send_guest_message_response/send_guest_message_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_list_response.dart/update_guest_list_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_response/update_guest_response.dart';
 import 'package:kroot_app/features/guests/presentation/controller/guests_state.dart';
@@ -158,6 +159,49 @@ class GuestsController extends _$GuestsController {
       state = AsyncData(
         state.value!.copyWith(
           updateGuestListRespone: AsyncError(e.toString(), st),
+        ),
+      );
+      return null;
+    }
+  }
+
+  Future<SendGuestMessageResponse?> sendGuestMessage({
+    required String occasionId,
+    required String whatsappNumber,
+  }) async {
+    try {
+      state = AsyncData(
+        state.value!.copyWith(sendGuestMessageResponse: AsyncLoading()),
+      );
+      final repo = ref.read(guestsRepositoryProvider);
+      final response = await repo.sendGuestMessage(
+        occasionId: occasionId,
+        whatsappNumber: whatsappNumber,
+      );
+
+      if (response.hasFailed) {
+        state = AsyncData(
+          state.value!.copyWith(
+            sendGuestMessageResponse: AsyncError(
+              response.message ?? '',
+              StackTrace.fromString(response.message ?? ''),
+            ),
+          ),
+        );
+
+        return null;
+      }
+
+      state = AsyncData(
+        state.value!.copyWith(
+          sendGuestMessageResponse: AsyncData(response.data!),
+        ),
+      );
+      return response.data;
+    } catch (e, st) {
+      state = AsyncData(
+        state.value!.copyWith(
+          sendGuestMessageResponse: AsyncError(e.toString(), st),
         ),
       );
       return null;

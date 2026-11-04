@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:kroot_app/features/event/domain/model/get_user_events/get_user_events_model.dart';
+import 'package:kroot_app/features/guests/domain/model/send_guest_message_response/send_guest_message_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_list_response.dart/update_guest_list_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_response/update_guest_response.dart';
 import 'package:kroot_app/src/constants/Api/api_response.dart';
@@ -56,12 +57,33 @@ class GuestsDatasource {
     try {
       final response = await _networkService.post(
         EndPoints.deleteGuest,
-
         queryParameters: {
           'invitees_list': jsonEncode(guests.map((e) => e.inviteeId).toList()),
         },
       );
       return ApiResponse.fromJson(response.data, (json) {});
+    } catch (e) {
+      return ApiResponse.error(message: e.toString());
+    }
+  }
+
+  Future<ApiResponse<SendGuestMessageResponse>> sendGuestMessage({
+    required String occasionId,
+    required String whatsappNumber,
+  }) async {
+    try {
+      final response = await _networkService.post(
+        EndPoints.sendGuestMessage,
+        queryParameters: {
+          'occasion_id': occasionId,
+          'whatsapp_number': whatsappNumber
+        },
+      );
+      return ApiResponse.fromJson(
+        response.data,
+        (json) =>
+            SendGuestMessageResponse.fromJson(json as Map<String, dynamic>),
+      );
     } catch (e) {
       return ApiResponse.error(message: e.toString());
     }
@@ -81,7 +103,6 @@ class GuestsDatasource {
       );
       return ApiResponse.fromJson(
         response.data,
-
         (json) => UpdateGuestListRespone.fromJson(json as Map<String, dynamic>),
       );
     } catch (e) {
