@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kroot_app/features/event/domain/model/get_user_events/get_user_events_model.dart';
 import 'package:kroot_app/features/event/presentation/controller/home_controller.dart';
+import 'package:kroot_app/features/guests/domain/model/send_guest_message_response/send_guest_message_response.dart';
 import 'package:kroot_app/features/guests/presentation/controller/guest_ui_controller.dart';
 import 'package:kroot_app/features/guests/presentation/widgets/guests_list/add_guest_manual_bottom_sheet.dart';
 import 'package:kroot_app/features/guests/presentation/widgets/guests_list/guests_screen_tab_bar.dart';
@@ -17,6 +18,7 @@ import 'package:kroot_app/src/theme/app_colors.dart';
 import 'package:kroot_app/src/theme/app_text_style.dart';
 import 'package:kroot_app/src/utils/app_alert.dart';
 import 'package:kroot_app/src/utils/app_toast.dart';
+import 'package:kroot_app/src/utils/functions.dart';
 
 import '../controller/guests_controller.dart';
 
@@ -91,6 +93,36 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen> {
       },
     );
 
+    ref.listen(
+      guestsControllerProvider.select(
+        (val) => val.value!.sendGuestMessageResponse,
+      ),
+      (prev, next) async {
+        if (next is AsyncLoading<SendGuestMessageResponse>) {
+          AppAlert.showLoadingDialog(context);
+        }
+
+        if (next is AsyncData<SendGuestMessageResponse>) {
+          context.pop();
+          final data = next.value;
+          try {
+            await sendWhatsAppMessage(
+              ref: ref,
+              phoneNumber: data.whatsappNumber,
+              content: _buildWhatsAppMessage(data),
+              imagesUrls: [data.occasionImage, data.qrCode],
+            );
+          } catch (e) {
+            AppToast.errorToast(e.toString());
+          }
+        }
+        if (next is AsyncError<SendGuestMessageResponse>) {
+          context.pop();
+          AppToast.errorToast(next.error.toString());
+        }
+      },
+    );
+
     final event = ref.watch(homeControllerProvider).value!.occasionModel?.value;
     return Scaffold(
       appBar: CustomAppbar(
@@ -146,6 +178,20 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen> {
     );
   }
 
+  String _buildWhatsAppMessage(SendGuestMessageResponse data) {
+    final buffer = StringBuffer(data.message?.trim() ?? '');
+    final hasLocation = data.location?.trim().isNotEmpty ?? false;
+    final hasLocationUrl = data.locationUrl?.trim().isNotEmpty ?? false;
+
+    if (hasLocation || hasLocationUrl) {
+      buffer.write('\n\n📍 ${'eventLocation'.tr()}');
+      if (hasLocation) buffer.write('\n${data.location!.trim()}');
+      if (hasLocationUrl) buffer.write('\n${data.locationUrl!.trim()}');
+    }
+
+    return buffer.toString().trim();
+  }
+
   Widget _buildBody(EventModel event, int index) {
     final statuses = rsvpStatusesFromIndex(index);
 
@@ -160,6 +206,7 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen> {
             itemBuilder: (context, index) => GuestsScreenGuestItem(
               index: index,
               guest: filteredGuests?[index],
+              occasionId: event.occasionId ?? '',
               isConfirmed: event.status == 'Confirmed',
             ),
             itemCount: filteredGuests?.length ?? 0,
@@ -174,9 +221,11 @@ class GuestsScreenGuestItem extends ConsumerWidget {
     required this.index,
     required this.guest,
     required this.isConfirmed,
+    required this.occasionId,
   });
 
   final int index;
+  final String occasionId;
   final bool isConfirmed;
   final GuestModel? guest;
 
@@ -195,53 +244,64 @@ class GuestsScreenGuestItem extends ConsumerWidget {
               );
             }
           : null,
-      leading: !isConfirmed
+      leading: isConfirmed
           ? GestureDetector(
               onTap: () {
-                AppAlert.showGlobalDialog(
-                  context: context,
-                  title: context.tr('deleteGuest'),
-                  onSubmit: () {
-                    ref.read(guestsControllerProvider.notifier).deleteGuest(
-                      guests: [guest!],
-                      occasionId: ref
-                          .read(homeControllerProvider)
-                          .value!
-                          .occasionModel!
-                          .value!
-                          .occasionId!,
-                    );
-                  },
-                  text: Text.rich(
-                    textAlign: TextAlign.center,
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: context.tr('sureRemoveContact1'),
-                          style: AppTextStyle.rubikRegular14.copyWith(
-                            color: AppColors.primary,
-                          ),
-                        ),
-                        TextSpan(
-                          text: guest?.fullName,
-                          style: AppTextStyle.rubikMedium14.copyWith(
-                            color: AppColors.primary,
-                          ),
-                        ),
-                        TextSpan(
-                          text: context.tr('sureRemoveContact2'),
-                          style: AppTextStyle.rubikRegular14.copyWith(
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
+                ref.read(guestsControllerProvider.notifier).sendGuestMessage(
+                    occasionId: occasionId,
+                    whatsappNumber: guest!.whatsappNumber ?? '');
               },
-              child: Assets.icons.xGuestIc.svg(),
+              child: Icon(Icons.send_rounded, color: AppColors.primary),
             )
           : null,
+      //? Delete guest (disabled for now) :
+      // leading: !isConfirmed
+      //     ? GestureDetector(
+      //         onTap: () {
+      //           AppAlert.showGlobalDialog(
+      //             context: context,
+      //             title: context.tr('deleteGuest'),
+      //             onSubmit: () {
+      //               ref.read(guestsControllerProvider.notifier).deleteGuest(
+      //                 guests: [guest!],
+      //                 occasionId: ref
+      //                     .read(homeControllerProvider)
+      //                     .value!
+      //                     .occasionModel!
+      //                     .value!
+      //                     .occasionId!,
+      //               );
+      //             },
+      //             text: Text.rich(
+      //               textAlign: TextAlign.center,
+      //               TextSpan(
+      //                 children: [
+      //                   TextSpan(
+      //                     text: context.tr('sureRemoveContact1'),
+      //                     style: AppTextStyle.rubikRegular14.copyWith(
+      //                       color: AppColors.primary,
+      //                     ),
+      //                   ),
+      //                   TextSpan(
+      //                     text: guest?.fullName,
+      //                     style: AppTextStyle.rubikMedium14.copyWith(
+      //                       color: AppColors.primary,
+      //                     ),
+      //                   ),
+      //                   TextSpan(
+      //                     text: context.tr('sureRemoveContact2'),
+      //                     style: AppTextStyle.rubikRegular14.copyWith(
+      //                       color: AppColors.primary,
+      //                     ),
+      //                   ),
+      //                 ],
+      //               ),
+      //             ),
+      //           );
+      //         },
+      //         child: Assets.icons.xGuestIc.svg(),
+      //       )
+      //     : null,
       subtitle: Text(
         guest?.whatsappNumber ?? '',
         style: AppTextStyle.rubikRegular16.copyWith(color: AppColors.black),

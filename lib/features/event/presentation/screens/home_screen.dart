@@ -16,6 +16,7 @@ import 'package:kroot_app/features/event/presentation/widgets/home_page/home_pag
 import 'package:kroot_app/gen/assets.gen.dart';
 import 'package:kroot_app/src/shared_widgets/custom_button_widget.dart';
 import 'package:kroot_app/src/shared_widgets/fade_circle_loading_indicator.dart';
+import 'package:kroot_app/src/shared_widgets/sentry_test_crash_button.dart';
 import 'package:kroot_app/src/theme/app_colors.dart';
 import 'package:kroot_app/src/theme/app_text_style.dart';
 import 'package:kroot_app/src/utils/app_alert.dart';
@@ -86,6 +87,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           if (userData?.freeSubscribe == 0 && isReview != 1)
                             HomePageAvailableBalance(),
                           20.verticalSpace,
+                          // SentryTestCrashButton(),
                           if (eventsController.asData != null)
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,

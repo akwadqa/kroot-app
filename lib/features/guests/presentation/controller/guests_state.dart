@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:kroot_app/features/event/domain/model/add_guests_response/add_guests_response.dart';
 import 'package:kroot_app/features/event/domain/model/get_user_events/get_user_events_model.dart';
+import 'package:kroot_app/features/guests/domain/model/send_guest_message_response/send_guest_message_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_list_response.dart/update_guest_list_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_response/update_guest_response.dart';
 
@@ -10,6 +11,7 @@ class GuestsState {
   final AsyncValue<UpdateGuestResponse>? updateGuestResponse;
   final AsyncValue<UpdateGuestListRespone>? updateGuestListRespone;
   final AsyncValue? deleteGuestResponse;
+  final AsyncValue<SendGuestMessageResponse>? sendGuestMessageResponse;
   final List<GuestModel>? guestsList;
 
   GuestsState({
@@ -18,6 +20,7 @@ class GuestsState {
     this.updateGuestResponse,
     this.updateGuestListRespone,
     this.deleteGuestResponse,
+    this.sendGuestMessageResponse,
   });
 
   factory GuestsState.init() => GuestsState(
@@ -26,6 +29,7 @@ class GuestsState {
     guestsList: [],
     updateGuestListRespone: null,
     deleteGuestResponse: null,
+    sendGuestMessageResponse: null,
   );
 
   GuestsState copyWith({
@@ -33,6 +37,7 @@ class GuestsState {
     AsyncValue<UpdateGuestResponse>? updateGuestResponse,
     AsyncValue<UpdateGuestListRespone>? updateGuestListRespone,
     AsyncValue? deleteGuestResponse,
+    AsyncValue<SendGuestMessageResponse>? sendGuestMessageResponse,
     List<GuestModel>? guestsList,
   }) {
     return GuestsState(
@@ -41,6 +46,8 @@ class GuestsState {
       updateGuestListRespone:
           updateGuestListRespone ?? this.updateGuestListRespone,
       deleteGuestResponse: deleteGuestResponse ?? this.deleteGuestResponse,
+      sendGuestMessageResponse:
+          sendGuestMessageResponse ?? this.sendGuestMessageResponse,
       guestsList: guestsList ?? this.guestsList,
     );
   }

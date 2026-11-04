@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +22,8 @@ class PaymentScreen extends ConsumerStatefulWidget {
 
 class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   late final WebViewController controller;
+  bool _isHandled = false;
+
   @override
   void initState() {
     super.initState();
@@ -44,13 +45,15 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     debugPrint('✅ Page loaded: $url');
 
     try {
-      var bodyText = await controller.runJavaScriptReturningResult(
+      final result = await controller.runJavaScriptReturningResult(
         "document.body.innerText",
       );
+      final bodyText = result.toString();
 
       debugPrint('📄 Body content: $bodyText');
 
-      if (Platform.isAndroid && (bodyText as String).contains('message')) {
+      if (!_isHandled && bodyText.contains('message')) {
+        _isHandled = true;
         _handleResult(bodyText);
       }
     } catch (e) {
@@ -59,9 +62,11 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   }
 
   void _handleResult(String rawBody) {
+    if (!mounted) return;
     try {
-      final bodyStr = rawBody.toString();
+      final bodyStr = rawBody.trim();
 
+      // Android returns a JSON-encoded string, iOS returns the raw text.
       final unquoted = bodyStr.startsWith('"') ? json.decode(bodyStr) : bodyStr;
 
       final parsed = json.decode(unquoted);

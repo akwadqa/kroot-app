@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:kroot_app/features/event/domain/model/get_user_events/get_user_events_model.dart';
 import 'package:kroot_app/features/guests/data/datasources/guests_datasource.dart';
+import 'package:kroot_app/features/guests/domain/model/send_guest_message_response/send_guest_message_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_list_response.dart/update_guest_list_response.dart';
 import 'package:kroot_app/features/guests/domain/model/update_guest_response/update_guest_response.dart';
 import 'package:kroot_app/src/network/services/dio_client.dart';
@@ -45,6 +46,23 @@ class GuestsRepository {
       final response = await _remoteDataSource.updateGuestList(
         occasionId: occasionId,
         guests: guests,
+      );
+      return response;
+    } on DioException {
+      rethrow;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ApiResponse<SendGuestMessageResponse>> sendGuestMessage({
+    required String occasionId,
+    required String whatsappNumber,
+  }) async {
+    try {
+      final response = await _remoteDataSource.sendGuestMessage(
+        occasionId: occasionId,
+        whatsappNumber: whatsappNumber,
       );
       return response;
     } on DioException {

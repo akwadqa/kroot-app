@@ -34,6 +34,7 @@ import 'package:kroot_app/features/event/presentation/screens/select_location_sc
 import 'package:kroot_app/features/profile/presentation/pages/pricing_screen.dart';
 import 'package:kroot_app/features/scan/presentation/pages/scan_qr_event_page.dart';
 import 'package:kroot_app/src/routing/routes.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 part 'go_router_app.g.dart';
 
@@ -41,318 +42,322 @@ part 'go_router_app.g.dart';
 GoRouter goRouter(Ref ref) {
   return GoRouterApp().routes;
 }
+
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class GoRouterApp {
   GoRouter get routes => GoRouter(
-    navigatorKey: navigatorKey,
-    routes: [
-      GoRoute(
-        path: Routes.start,
-
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: Consumer(
-            builder: (context, ref, _) {
-              final token = ref.read(userDataProvider);
-              if (token != null) return MainScreen();
-              return LoginScreen();
+        navigatorKey: navigatorKey,
+        observers: [SentryNavigatorObserver()],
+        routes: [
+          GoRoute(
+            path: Routes.start,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: Consumer(
+                builder: (context, ref, _) {
+                  final token = ref.read(userDataProvider);
+                  if (token != null) return MainScreen();
+                  return LoginScreen();
+                },
+              ),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.login,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: LoginScreen(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.verification,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: VerificationScreen(state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.creataAccount,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: CreateAccountScreen(number: state.extra as String),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.main,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MainScreen(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.createEvent,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: AddEventScreen(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.manageAccess,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: ManageAccessPage(state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.selectLocation,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: SelectLocationPage(id: state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.updateEvent,
+            pageBuilder: (context, state) {
+              final params = state.extra as Map;
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: UpdateEventScreen(
+                  eventModel: params['model'],
+                  id: params['id'],
+                ),
+                transitionsBuilder:
+                    (context, animation, secondaryAnimation, child) {
+                  return FadeTransition(opacity: animation, child: child);
+                },
+              );
             },
           ),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.login,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: LoginScreen(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.verification,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: VerificationScreen(state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.creataAccount,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: CreateAccountScreen(number: state.extra as String),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.main,
-
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: MainScreen(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.createEvent,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: AddEventScreen(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.manageAccess,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: ManageAccessPage(state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.selectLocation,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: SelectLocationPage(id: state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.updateEvent,
-        pageBuilder: (context, state) {
-          final params = state.extra as Map;
-          return CustomTransitionPage(
-            key: state.pageKey,
-            child: UpdateEventScreen(
-              eventModel: params['model'],
-              id: params['id'],
+          GoRoute(
+            path: Routes.addContact,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: AddContactScreen(id: state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
             ),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
+          ),
+          GoRoute(
+            path: Routes.updateContact,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: UpdateContactScreen(id: state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.guestList,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: GuestListScreen(id: state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.eventGuestList,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: GuestsScreen(id: state.extra as String),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.inviteTemplate,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: InviteTemplateScreen(id: state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.customizeTemplate,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: TemplatesOptionsScreen(id: state.extra as String?),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.qrScreen,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              child: QrScreen(id: state.extra as String?),
+              key: state.pageKey,
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.sendInvite,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: SendInviteScreen(eventModel: state.extra as EventModel),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.eventDetails,
+            pageBuilder: (context, state) {
+              final params = state.extra as Map;
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: EventDetailsScreen(
+                  eventModel: params['model'],
+                  id: params['id'],
+                ),
+                transitionsBuilder:
+                    (context, animation, secondaryAnimation, child) {
                   return FadeTransition(opacity: animation, child: child);
                 },
-          );
-        },
-      ),
-
-      GoRoute(
-        path: Routes.addContact,
-
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: AddContactScreen(id: state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.updateContact,
-
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: UpdateContactScreen(id: state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.guestList,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: GuestListScreen(id: state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.eventGuestList,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: GuestsScreen(id: state.extra as String),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.inviteTemplate,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: InviteTemplateScreen(id: state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.customizeTemplate,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: TemplatesOptionsScreen(id: state.extra as String?),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.qrScreen,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          child: QrScreen(id: state.extra as String?),
-          key: state.pageKey,
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.sendInvite,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: SendInviteScreen(eventModel: state.extra as EventModel),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.eventDetails,
-        pageBuilder: (context, state) {
-          final params = state.extra as Map;
-          return CustomTransitionPage(
-            key: state.pageKey,
-
-            child: EventDetailsScreen(
-              eventModel: params['model'],
-              id: params['id'],
+              );
+            },
+          ),
+          GoRoute(
+            path: Routes.scanQr,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: ScanQrEventPage(state.extra as String),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
             ),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-                  return FadeTransition(opacity: animation, child: child);
-                },
-          );
-        },
-      ),
-
-      GoRoute(
-        path: Routes.scanQr,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: ScanQrEventPage(state.extra as String),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.pricing,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: PricingScreen(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.bundle,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: BundlesScreen(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-
-      GoRoute(
-        path: Routes.payment,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: PaymentScreen(paymentUrl: state.extra as String),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-      GoRoute(
-        path: Routes.occasionCards,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: OccasionCardsScreen(category: state.extra as TemplateCategoriesModel),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-      GoRoute(
-        path: Routes.customizeCard,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: CustomizeCardScreen(template: state.extra as InvitationTemplateModel),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-      GoRoute(
-        path: Routes.finalPreview,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: FinalPreviewScreen(templateName: state.extra as String),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-      GoRoute(
-        path: Routes.cardPreview,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: CardPreviewScreen(confirmPreviewCardResponse: state.extra as ConfirmPreviewCardResponse),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-    ],
-  );
+          ),
+          GoRoute(
+            path: Routes.pricing,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: PricingScreen(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.bundle,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BundlesScreen(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.payment,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: PaymentScreen(paymentUrl: state.extra as String),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.occasionCards,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: OccasionCardsScreen(
+                  category: state.extra as TemplateCategoriesModel),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.customizeCard,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: CustomizeCardScreen(
+                  template: state.extra as InvitationTemplateModel),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.finalPreview,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: FinalPreviewScreen(templateName: state.extra as String),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+          GoRoute(
+            path: Routes.cardPreview,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: CardPreviewScreen(
+                  confirmPreviewCardResponse:
+                      state.extra as ConfirmPreviewCardResponse),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            ),
+          ),
+        ],
+      );
 }

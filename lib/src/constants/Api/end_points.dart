@@ -25,6 +25,8 @@ abstract class EndPoints {
 
   static String updateGuest = 'kroot.api.api.update_invitee';
   static String deleteGuest = 'kroot.api.api.delete_guest';
+  // TODO: Replace with the real endpoint once the API is ready.
+  static String sendGuestMessage = 'kroot.api.manual_invitation.share_manual_invitation';
   static String updateGustsList = 'kroot.api.api.update_guest_list';
 
   static String getPaymentLink = 'sadad.api.api.get_payment_url';

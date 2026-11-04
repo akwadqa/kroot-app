@@ -289,5 +289,6 @@
     "qr_code" : "QR Code",
     "confirmation" : "Attendance Confirmation",
     "select_message" : "Select a message",
-    "decline" : "Decline"
+    "decline" : "Decline",
+    "sentry_test_crash" : "Test Sentry Crash"
 }
