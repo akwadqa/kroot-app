@@ -251,7 +251,7 @@ class GuestsScreenGuestItem extends ConsumerWidget {
                     occasionId: occasionId,
                     whatsappNumber: guest!.whatsappNumber ?? '');
               },
-              child: Icon(Icons.send_rounded, color: AppColors.primary),
+              child: Icon(Icons.share, color: AppColors.primary),
             )
           : null,
       //? Delete guest (disabled for now) :
