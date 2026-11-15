@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'confirm_preview_card_response.dart';
@@ -9,6 +9,7 @@ part of 'confirm_preview_card_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -36,27 +37,33 @@ mixin _$ConfirmPreviewCardResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as ConfirmPreviewCardResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ConfirmPreviewCardResponse &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.finalImage, finalImage) ||
-                other.finalImage == finalImage) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.category, category) ||
-                other.category == category) &&
-            (identical(other.invitationTemplate, invitationTemplate) ||
-                other.invitationTemplate == invitationTemplate));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.finalImage, _this.finalImage) ||
+                other.finalImage == _this.finalImage) &&
+            (identical(other.amount, _this.amount) ||
+                other.amount == _this.amount) &&
+            (identical(other.category, _this.category) ||
+                other.category == _this.category) &&
+            (identical(other.invitationTemplate, _this.invitationTemplate) ||
+                other.invitationTemplate == _this.invitationTemplate));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, name, finalImage, amount, category, invitationTemplate);
+  int get hashCode {
+    final _this = this as ConfirmPreviewCardResponse;
+    return Object.hash(runtimeType, _this.name, _this.finalImage, _this.amount,
+        _this.category, _this.invitationTemplate);
+  }
 
   @override
   String toString() {
-    return 'ConfirmPreviewCardResponse(name: $name, finalImage: $finalImage, amount: $amount, category: $category, invitationTemplate: $invitationTemplate)';
+    final _this = this as ConfirmPreviewCardResponse;
+    return 'ConfirmPreviewCardResponse(name: ${_this.name}, finalImage: ${_this.finalImage}, amount: ${_this.amount}, category: ${_this.category}, invitationTemplate: ${_this.invitationTemplate})';
   }
 }
 
@@ -93,7 +100,7 @@ class _$ConfirmPreviewCardResponseCopyWithImpl<$Res>
     Object? category = freezed,
     Object? invitationTemplate = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(ConfirmPreviewCardResponse(
       name: null == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -354,8 +361,10 @@ class _ConfirmPreviewCardResponse implements ConfirmPreviewCardResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, name, finalImage, amount, category, invitationTemplate);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, name, finalImage, amount, category, invitationTemplate);
+  }
 
   @override
   String toString() {

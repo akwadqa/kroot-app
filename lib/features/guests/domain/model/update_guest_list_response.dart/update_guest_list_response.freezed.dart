@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'update_guest_list_response.dart';
@@ -9,6 +9,7 @@ part of 'update_guest_list_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -36,27 +37,36 @@ mixin _$UpdateGuestListRespone {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as UpdateGuestListRespone;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UpdateGuestListRespone &&
-            (identical(other.occasionId, occasionId) ||
-                other.occasionId == occasionId) &&
-            (identical(other.addedCount, addedCount) ||
-                other.addedCount == addedCount) &&
-            (identical(other.skippedCount, skippedCount) ||
-                other.skippedCount == skippedCount) &&
+            (identical(other.occasionId, _this.occasionId) ||
+                other.occasionId == _this.occasionId) &&
+            (identical(other.addedCount, _this.addedCount) ||
+                other.addedCount == _this.addedCount) &&
+            (identical(other.skippedCount, _this.skippedCount) ||
+                other.skippedCount == _this.skippedCount) &&
             const DeepCollectionEquality()
-                .equals(other.addedInvitees, addedInvitees));
+                .equals(other.addedInvitees, _this.addedInvitees));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, occasionId, addedCount,
-      skippedCount, const DeepCollectionEquality().hash(addedInvitees));
+  int get hashCode {
+    final _this = this as UpdateGuestListRespone;
+    return Object.hash(
+        runtimeType,
+        _this.occasionId,
+        _this.addedCount,
+        _this.skippedCount,
+        const DeepCollectionEquality().hash(_this.addedInvitees));
+  }
 
   @override
   String toString() {
-    return 'UpdateGuestListRespone(occasionId: $occasionId, addedCount: $addedCount, skippedCount: $skippedCount, addedInvitees: $addedInvitees)';
+    final _this = this as UpdateGuestListRespone;
+    return 'UpdateGuestListRespone(occasionId: ${_this.occasionId}, addedCount: ${_this.addedCount}, skippedCount: ${_this.skippedCount}, addedInvitees: ${_this.addedInvitees})';
   }
 }
 
@@ -91,7 +101,7 @@ class _$UpdateGuestListResponeCopyWithImpl<$Res>
     Object? skippedCount = null,
     Object? addedInvitees = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(UpdateGuestListRespone(
       occasionId: null == occasionId
           ? _self.occasionId
           : occasionId // ignore: cast_nullable_to_non_nullable
@@ -295,7 +305,7 @@ class _UpdateGuestListRespone implements UpdateGuestListRespone {
       @JsonKey(name: 'added_count') required this.addedCount,
       @JsonKey(name: 'skipped_count') required this.skippedCount,
       @JsonKey(name: 'added_invitees')
-      required final List<AddedInvitee> addedInvitees})
+      required List<AddedInvitee> addedInvitees})
       : _addedInvitees = addedInvitees;
   factory _UpdateGuestListRespone.fromJson(Map<String, dynamic> json) =>
       _$UpdateGuestListResponeFromJson(json);
@@ -346,13 +356,15 @@ class _UpdateGuestListRespone implements UpdateGuestListRespone {
             (identical(other.skippedCount, skippedCount) ||
                 other.skippedCount == skippedCount) &&
             const DeepCollectionEquality()
-                .equals(other._addedInvitees, _addedInvitees));
+                .equals(other.addedInvitees, _addedInvitees));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, occasionId, addedCount,
-      skippedCount, const DeepCollectionEquality().hash(_addedInvitees));
+  int get hashCode {
+    return Object.hash(runtimeType, occasionId, addedCount, skippedCount,
+        const DeepCollectionEquality().hash(_addedInvitees));
+  }
 
   @override
   String toString() {
@@ -434,22 +446,27 @@ mixin _$AddedInvitee {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as AddedInvitee;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AddedInvitee &&
-            (identical(other.inviteeId, inviteeId) ||
-                other.inviteeId == inviteeId) &&
-            (identical(other.fullName, fullName) ||
-                other.fullName == fullName));
+            (identical(other.inviteeId, _this.inviteeId) ||
+                other.inviteeId == _this.inviteeId) &&
+            (identical(other.fullName, _this.fullName) ||
+                other.fullName == _this.fullName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, inviteeId, fullName);
+  int get hashCode {
+    final _this = this as AddedInvitee;
+    return Object.hash(runtimeType, _this.inviteeId, _this.fullName);
+  }
 
   @override
   String toString() {
-    return 'AddedInvitee(inviteeId: $inviteeId, fullName: $fullName)';
+    final _this = this as AddedInvitee;
+    return 'AddedInvitee(inviteeId: ${_this.inviteeId}, fullName: ${_this.fullName})';
   }
 }
 
@@ -479,7 +496,7 @@ class _$AddedInviteeCopyWithImpl<$Res> implements $AddedInviteeCopyWith<$Res> {
     Object? inviteeId = null,
     Object? fullName = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(AddedInvitee(
       inviteeId: null == inviteeId
           ? _self.inviteeId
           : inviteeId // ignore: cast_nullable_to_non_nullable
@@ -699,7 +716,9 @@ class _AddedInvitee implements AddedInvitee {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, inviteeId, fullName);
+  int get hashCode {
+    return Object.hash(runtimeType, inviteeId, fullName);
+  }
 
   @override
   String toString() {

@@ -10,11 +10,11 @@ part of 'home_ui_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(HomeUiController)
-const homeUiControllerProvider = HomeUiControllerProvider._();
+final homeUiControllerProvider = HomeUiControllerProvider._();
 
 final class HomeUiControllerProvider
     extends $NotifierProvider<HomeUiController, HomeUiState> {
-  const HomeUiControllerProvider._()
+  HomeUiControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,11 +47,10 @@ abstract class _$HomeUiController extends $Notifier<HomeUiState> {
   HomeUiState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<HomeUiState, HomeUiState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<HomeUiState, HomeUiState>, HomeUiState, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

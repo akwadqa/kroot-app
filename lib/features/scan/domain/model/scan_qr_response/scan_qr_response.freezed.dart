@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'scan_qr_response.dart';
@@ -9,6 +9,7 @@ part of 'scan_qr_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,26 +35,32 @@ mixin _$ScanQrResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as ScanQrResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ScanQrResponse &&
-            (identical(other.invitee, invitee) || other.invitee == invitee) &&
-            (identical(other.occasion, occasion) ||
-                other.occasion == occasion) &&
-            (identical(other.checkedIn, checkedIn) ||
-                other.checkedIn == checkedIn) &&
-            (identical(other.partySize, partySize) ||
-                other.partySize == partySize));
+            (identical(other.invitee, _this.invitee) ||
+                other.invitee == _this.invitee) &&
+            (identical(other.occasion, _this.occasion) ||
+                other.occasion == _this.occasion) &&
+            (identical(other.checkedIn, _this.checkedIn) ||
+                other.checkedIn == _this.checkedIn) &&
+            (identical(other.partySize, _this.partySize) ||
+                other.partySize == _this.partySize));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, invitee, occasion, checkedIn, partySize);
+  int get hashCode {
+    final _this = this as ScanQrResponse;
+    return Object.hash(runtimeType, _this.invitee, _this.occasion,
+        _this.checkedIn, _this.partySize);
+  }
 
   @override
   String toString() {
-    return 'ScanQrResponse(invitee: $invitee, occasion: $occasion, checkedIn: $checkedIn, partySize: $partySize)';
+    final _this = this as ScanQrResponse;
+    return 'ScanQrResponse(invitee: ${_this.invitee}, occasion: ${_this.occasion}, checkedIn: ${_this.checkedIn}, partySize: ${_this.partySize})';
   }
 }
 
@@ -88,7 +95,7 @@ class _$ScanQrResponseCopyWithImpl<$Res>
     Object? checkedIn = null,
     Object? partySize = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(ScanQrResponse(
       invitee: null == invitee
           ? _self.invitee
           : invitee // ignore: cast_nullable_to_non_nullable
@@ -337,8 +344,9 @@ class _ScanQrResponse implements ScanQrResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, invitee, occasion, checkedIn, partySize);
+  int get hashCode {
+    return Object.hash(runtimeType, invitee, occasion, checkedIn, partySize);
+  }
 
   @override
   String toString() {

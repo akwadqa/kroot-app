@@ -10,13 +10,13 @@ part of 'profile_respository.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(profileRespository)
-const profileRespositoryProvider = ProfileRespositoryProvider._();
+final profileRespositoryProvider = ProfileRespositoryProvider._();
 
 final class ProfileRespositoryProvider extends $FunctionalProvider<
     ProfileRespository,
     ProfileRespository,
     ProfileRespository> with $Provider<ProfileRespository> {
-  const ProfileRespositoryProvider._()
+  ProfileRespositoryProvider._()
       : super(
           from: null,
           argument: null,

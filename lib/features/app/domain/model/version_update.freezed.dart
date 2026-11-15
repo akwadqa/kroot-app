@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'version_update.dart';
@@ -9,6 +9,7 @@ part of 'version_update.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -19,11 +20,9 @@ mixin _$VersionUpdate {
   @JsonKey(name: 'ios_version')
   String get appIosVersion;
   @JsonKey(name: 'app_update_required')
-  bool? get appUpdateRequired; // @JsonKey(name: 'app_update_required_message')
-//     String? appUpdateRequiredMessage,
+  bool? get appUpdateRequired;
   @JsonKey(name: 'app_update_message')
-  String?
-      get appUpdateMessage; // @JsonKey(name: 'app_new_update_title') String? appNewUpdateTitle,
+  String? get appUpdateMessage;
   @JsonKey(name: 'app_ios_url')
   String? get appIosUrl;
   @JsonKey(name: 'app_android_url')
@@ -42,31 +41,42 @@ mixin _$VersionUpdate {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as VersionUpdate;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is VersionUpdate &&
-            (identical(other.appAndroidVersion, appAndroidVersion) ||
-                other.appAndroidVersion == appAndroidVersion) &&
-            (identical(other.appIosVersion, appIosVersion) ||
-                other.appIosVersion == appIosVersion) &&
-            (identical(other.appUpdateRequired, appUpdateRequired) ||
-                other.appUpdateRequired == appUpdateRequired) &&
-            (identical(other.appUpdateMessage, appUpdateMessage) ||
-                other.appUpdateMessage == appUpdateMessage) &&
-            (identical(other.appIosUrl, appIosUrl) ||
-                other.appIosUrl == appIosUrl) &&
-            (identical(other.appAndroidUrl, appAndroidUrl) ||
-                other.appAndroidUrl == appAndroidUrl));
+            (identical(other.appAndroidVersion, _this.appAndroidVersion) ||
+                other.appAndroidVersion == _this.appAndroidVersion) &&
+            (identical(other.appIosVersion, _this.appIosVersion) ||
+                other.appIosVersion == _this.appIosVersion) &&
+            (identical(other.appUpdateRequired, _this.appUpdateRequired) ||
+                other.appUpdateRequired == _this.appUpdateRequired) &&
+            (identical(other.appUpdateMessage, _this.appUpdateMessage) ||
+                other.appUpdateMessage == _this.appUpdateMessage) &&
+            (identical(other.appIosUrl, _this.appIosUrl) ||
+                other.appIosUrl == _this.appIosUrl) &&
+            (identical(other.appAndroidUrl, _this.appAndroidUrl) ||
+                other.appAndroidUrl == _this.appAndroidUrl));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, appAndroidVersion, appIosVersion,
-      appUpdateRequired, appUpdateMessage, appIosUrl, appAndroidUrl);
+  int get hashCode {
+    final _this = this as VersionUpdate;
+    return Object.hash(
+        runtimeType,
+        _this.appAndroidVersion,
+        _this.appIosVersion,
+        _this.appUpdateRequired,
+        _this.appUpdateMessage,
+        _this.appIosUrl,
+        _this.appAndroidUrl);
+  }
 
   @override
   String toString() {
-    return 'VersionUpdate(appAndroidVersion: $appAndroidVersion, appIosVersion: $appIosVersion, appUpdateRequired: $appUpdateRequired, appUpdateMessage: $appUpdateMessage, appIosUrl: $appIosUrl, appAndroidUrl: $appAndroidUrl)';
+    final _this = this as VersionUpdate;
+    return 'VersionUpdate(appAndroidVersion: ${_this.appAndroidVersion}, appIosVersion: ${_this.appIosVersion}, appUpdateRequired: ${_this.appUpdateRequired}, appUpdateMessage: ${_this.appUpdateMessage}, appIosUrl: ${_this.appIosUrl}, appAndroidUrl: ${_this.appAndroidUrl})';
   }
 }
 
@@ -105,7 +115,7 @@ class _$VersionUpdateCopyWithImpl<$Res>
     Object? appIosUrl = freezed,
     Object? appAndroidUrl = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(VersionUpdate(
       appAndroidVersion: null == appAndroidVersion
           ? _self.appAndroidVersion
           : appAndroidVersion // ignore: cast_nullable_to_non_nullable
@@ -352,12 +362,9 @@ class _VersionUpdate implements VersionUpdate {
   @override
   @JsonKey(name: 'app_update_required')
   final bool? appUpdateRequired;
-// @JsonKey(name: 'app_update_required_message')
-//     String? appUpdateRequiredMessage,
   @override
   @JsonKey(name: 'app_update_message')
   final String? appUpdateMessage;
-// @JsonKey(name: 'app_new_update_title') String? appNewUpdateTitle,
   @override
   @JsonKey(name: 'app_ios_url')
   final String? appIosUrl;
@@ -401,8 +408,10 @@ class _VersionUpdate implements VersionUpdate {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, appAndroidVersion, appIosVersion,
-      appUpdateRequired, appUpdateMessage, appIosUrl, appAndroidUrl);
+  int get hashCode {
+    return Object.hash(runtimeType, appAndroidVersion, appIosVersion,
+        appUpdateRequired, appUpdateMessage, appIosUrl, appAndroidUrl);
+  }
 
   @override
   String toString() {

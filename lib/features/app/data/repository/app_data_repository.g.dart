@@ -10,13 +10,13 @@ part of 'app_data_repository.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(appDataRepository)
-const appDataRepositoryProvider = AppDataRepositoryProvider._();
+final appDataRepositoryProvider = AppDataRepositoryProvider._();
 
 final class AppDataRepositoryProvider extends $FunctionalProvider<
     AppDataRepository,
     AppDataRepository,
     AppDataRepository> with $Provider<AppDataRepository> {
-  const AppDataRepositoryProvider._()
+  AppDataRepositoryProvider._()
       : super(
           from: null,
           argument: null,

@@ -12,7 +12,7 @@ part of 'map_controller.dart';
 /// Fetched once (permission, GPS, geocode) and cached for the app lifetime.
 
 @ProviderFor(currentLocation)
-const currentLocationProvider = CurrentLocationProvider._();
+final currentLocationProvider = CurrentLocationProvider._();
 
 /// Device location + its geocoded name.
 /// Fetched once (permission, GPS, geocode) and cached for the app lifetime.
@@ -22,7 +22,7 @@ final class CurrentLocationProvider extends $FunctionalProvider<
     with $FutureModifier<CurrentLocation>, $FutureProvider<CurrentLocation> {
   /// Device location + its geocoded name.
   /// Fetched once (permission, GPS, geocode) and cached for the app lifetime.
-  const CurrentLocationProvider._()
+  CurrentLocationProvider._()
       : super(
           from: null,
           argument: null,
@@ -54,7 +54,7 @@ String _$currentLocationHash() => r'1f1d10cfe1b88cfa9b7d8625a0ac7cb23a173af6';
 /// [eventId] == null -> create flow, otherwise -> update flow of that event.
 
 @ProviderFor(MapController)
-const mapControllerProvider = MapControllerFamily._();
+final mapControllerProvider = MapControllerFamily._();
 
 /// Map & location state for one event flow.
 /// [eventId] == null -> create flow, otherwise -> update flow of that event.
@@ -62,7 +62,7 @@ final class MapControllerProvider
     extends $AsyncNotifierProvider<MapController, MapState> {
   /// Map & location state for one event flow.
   /// [eventId] == null -> create flow, otherwise -> update flow of that event.
-  const MapControllerProvider._(
+  MapControllerProvider._(
       {required MapControllerFamily super.from,
       required String? super.argument})
       : super(
@@ -107,7 +107,7 @@ final class MapControllerFamily extends $Family
     with
         $ClassFamilyOverride<MapController, AsyncValue<MapState>, MapState,
             FutureOr<MapState>, String?> {
-  const MapControllerFamily._()
+  MapControllerFamily._()
       : super(
           retry: null,
           name: r'mapControllerProvider',
@@ -140,16 +140,17 @@ abstract class _$MapController extends $AsyncNotifier<MapState> {
   );
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(
-      _$args,
-    );
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<MapState>, MapState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AsyncValue<MapState>, MapState>,
         AsyncValue<MapState>,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(
+        ref,
+        () => build(
+              _$args,
+            ));
   }
 }

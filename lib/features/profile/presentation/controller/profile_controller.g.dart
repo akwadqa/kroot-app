@@ -10,11 +10,11 @@ part of 'profile_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(ProfileController)
-const profileControllerProvider = ProfileControllerProvider._();
+final profileControllerProvider = ProfileControllerProvider._();
 
 final class ProfileControllerProvider
     extends $AsyncNotifierProvider<ProfileController, ProfileState> {
-  const ProfileControllerProvider._()
+  ProfileControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -39,14 +39,13 @@ abstract class _$ProfileController extends $AsyncNotifier<ProfileState> {
   FutureOr<ProfileState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<ProfileState>, ProfileState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AsyncValue<ProfileState>, ProfileState>,
         AsyncValue<ProfileState>,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

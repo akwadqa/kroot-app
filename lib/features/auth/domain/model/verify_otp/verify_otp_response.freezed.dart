@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'verify_otp_response.dart';
@@ -9,6 +9,7 @@ part of 'verify_otp_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -38,32 +39,48 @@ mixin _$VerifyOtpResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as VerifyOtpResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is VerifyOtpResponse &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.mobileNo, mobileNo) ||
-                other.mobileNo == mobileNo) &&
-            (identical(other.token, token) || other.token == token) &&
-            (identical(other.validation, validation) ||
-                other.validation == validation) &&
-            (identical(other.isFreeSubscriber, isFreeSubscriber) ||
-                other.isFreeSubscriber == isFreeSubscriber));
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.mobileNo, _this.mobileNo) ||
+                other.mobileNo == _this.mobileNo) &&
+            (identical(other.token, _this.token) ||
+                other.token == _this.token) &&
+            (identical(other.validation, _this.validation) ||
+                other.validation == _this.validation) &&
+            (identical(other.isFreeSubscriber, _this.isFreeSubscriber) ||
+                other.isFreeSubscriber == _this.isFreeSubscriber));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, firstName, lastName,
-      email, mobileNo, token, validation, isFreeSubscriber);
+  int get hashCode {
+    final _this = this as VerifyOtpResponse;
+    return Object.hash(
+        runtimeType,
+        _this.userId,
+        _this.firstName,
+        _this.lastName,
+        _this.email,
+        _this.mobileNo,
+        _this.token,
+        _this.validation,
+        _this.isFreeSubscriber);
+  }
 
   @override
   String toString() {
-    return 'VerifyOtpResponse(userId: $userId, firstName: $firstName, lastName: $lastName, email: $email, mobileNo: $mobileNo, token: $token, validation: $validation, isFreeSubscriber: $isFreeSubscriber)';
+    final _this = this as VerifyOtpResponse;
+    return 'VerifyOtpResponse(userId: ${_this.userId}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, email: ${_this.email}, mobileNo: ${_this.mobileNo}, token: ${_this.token}, validation: ${_this.validation}, isFreeSubscriber: ${_this.isFreeSubscriber})';
   }
 }
 
@@ -108,7 +125,7 @@ class _$VerifyOtpResponseCopyWithImpl<$Res>
     Object? validation = freezed,
     Object? isFreeSubscriber = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(VerifyOtpResponse(
       userId: freezed == userId
           ? _self.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -438,8 +455,10 @@ class _VerifyOtpResponse implements VerifyOtpResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, firstName, lastName,
-      email, mobileNo, token, validation, isFreeSubscriber);
+  int get hashCode {
+    return Object.hash(runtimeType, userId, firstName, lastName, email,
+        mobileNo, token, validation, isFreeSubscriber);
+  }
 
   @override
   String toString() {
@@ -566,27 +585,32 @@ mixin _$ValidationData {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as ValidationData;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ValidationData &&
-            (identical(other.mobileNumber, mobileNumber) ||
-                other.mobileNumber == mobileNumber) &&
-            (identical(other.userExist, userExist) ||
-                other.userExist == userExist) &&
-            (identical(other.userEnabled, userEnabled) ||
-                other.userEnabled == userEnabled) &&
-            (identical(other.otpValid, otpValid) ||
-                other.otpValid == otpValid));
+            (identical(other.mobileNumber, _this.mobileNumber) ||
+                other.mobileNumber == _this.mobileNumber) &&
+            (identical(other.userExist, _this.userExist) ||
+                other.userExist == _this.userExist) &&
+            (identical(other.userEnabled, _this.userEnabled) ||
+                other.userEnabled == _this.userEnabled) &&
+            (identical(other.otpValid, _this.otpValid) ||
+                other.otpValid == _this.otpValid));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, mobileNumber, userExist, userEnabled, otpValid);
+  int get hashCode {
+    final _this = this as ValidationData;
+    return Object.hash(runtimeType, _this.mobileNumber, _this.userExist,
+        _this.userEnabled, _this.otpValid);
+  }
 
   @override
   String toString() {
-    return 'ValidationData(mobileNumber: $mobileNumber, userExist: $userExist, userEnabled: $userEnabled, otpValid: $otpValid)';
+    final _this = this as ValidationData;
+    return 'ValidationData(mobileNumber: ${_this.mobileNumber}, userExist: ${_this.userExist}, userEnabled: ${_this.userEnabled}, otpValid: ${_this.otpValid})';
   }
 }
 
@@ -621,7 +645,7 @@ class _$ValidationDataCopyWithImpl<$Res>
     Object? userEnabled = freezed,
     Object? otpValid = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(ValidationData(
       mobileNumber: freezed == mobileNumber
           ? _self.mobileNumber
           : mobileNumber // ignore: cast_nullable_to_non_nullable
@@ -873,8 +897,10 @@ class _ValidationData implements ValidationData {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, mobileNumber, userExist, userEnabled, otpValid);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, mobileNumber, userExist, userEnabled, otpValid);
+  }
 
   @override
   String toString() {

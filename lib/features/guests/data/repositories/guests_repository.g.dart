@@ -10,13 +10,13 @@ part of 'guests_repository.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(guestsRepository)
-const guestsRepositoryProvider = GuestsRepositoryProvider._();
+final guestsRepositoryProvider = GuestsRepositoryProvider._();
 
 final class GuestsRepositoryProvider extends $FunctionalProvider<
     GuestsRepository,
     GuestsRepository,
     GuestsRepository> with $Provider<GuestsRepository> {
-  const GuestsRepositoryProvider._()
+  GuestsRepositoryProvider._()
       : super(
           from: null,
           argument: null,

@@ -10,11 +10,11 @@ part of 'guest_ui_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(GuestUiController)
-const guestUiControllerProvider = GuestUiControllerProvider._();
+final guestUiControllerProvider = GuestUiControllerProvider._();
 
 final class GuestUiControllerProvider
     extends $NotifierProvider<GuestUiController, GuestUiState> {
-  const GuestUiControllerProvider._()
+  GuestUiControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,14 +47,13 @@ abstract class _$GuestUiController extends $Notifier<GuestUiState> {
   GuestUiState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<GuestUiState, GuestUiState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<GuestUiState, GuestUiState>,
         GuestUiState,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

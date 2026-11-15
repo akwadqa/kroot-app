@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'utils_response.dart';
@@ -9,6 +9,7 @@ part of 'utils_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -39,34 +40,42 @@ mixin _$UtilsResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as UtilsResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UtilsResponse &&
-            (identical(other.subscriber, subscriber) ||
-                other.subscriber == subscriber) &&
+            (identical(other.subscriber, _this.subscriber) ||
+                other.subscriber == _this.subscriber) &&
             const DeepCollectionEquality()
-                .equals(other.eventTypes, eventTypes) &&
-            const DeepCollectionEquality().equals(other.bundles, bundles) &&
-            const DeepCollectionEquality().equals(other.templates, templates) &&
-            (identical(other.appleReview, appleReview) ||
-                other.appleReview == appleReview) &&
-            (identical(other.phone, phone) || other.phone == phone));
+                .equals(other.eventTypes, _this.eventTypes) &&
+            const DeepCollectionEquality()
+                .equals(other.bundles, _this.bundles) &&
+            const DeepCollectionEquality()
+                .equals(other.templates, _this.templates) &&
+            (identical(other.appleReview, _this.appleReview) ||
+                other.appleReview == _this.appleReview) &&
+            (identical(other.phone, _this.phone) ||
+                other.phone == _this.phone));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      subscriber,
-      const DeepCollectionEquality().hash(eventTypes),
-      const DeepCollectionEquality().hash(bundles),
-      const DeepCollectionEquality().hash(templates),
-      appleReview,
-      phone);
+  int get hashCode {
+    final _this = this as UtilsResponse;
+    return Object.hash(
+        runtimeType,
+        _this.subscriber,
+        const DeepCollectionEquality().hash(_this.eventTypes),
+        const DeepCollectionEquality().hash(_this.bundles),
+        const DeepCollectionEquality().hash(_this.templates),
+        _this.appleReview,
+        _this.phone);
+  }
 
   @override
   String toString() {
-    return 'UtilsResponse(subscriber: $subscriber, eventTypes: $eventTypes, bundles: $bundles, templates: $templates, appleReview: $appleReview, phone: $phone)';
+    final _this = this as UtilsResponse;
+    return 'UtilsResponse(subscriber: ${_this.subscriber}, eventTypes: ${_this.eventTypes}, bundles: ${_this.bundles}, templates: ${_this.templates}, appleReview: ${_this.appleReview}, phone: ${_this.phone})';
   }
 }
 
@@ -107,7 +116,7 @@ class _$UtilsResponseCopyWithImpl<$Res>
     Object? appleReview = freezed,
     Object? phone = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(UtilsResponse(
       subscriber: freezed == subscriber
           ? _self.subscriber
           : subscriber // ignore: cast_nullable_to_non_nullable
@@ -336,9 +345,9 @@ extension UtilsResponsePatterns on UtilsResponse {
 class _UtilsResponse implements UtilsResponse {
   const _UtilsResponse(
       {this.subscriber,
-      @JsonKey(name: 'event_types') final List<String>? eventTypes,
-      @JsonKey(name: 'bundles') final List<BundleModel>? bundles,
-      @JsonKey(name: 'invitation_messages') final List<String>? templates,
+      @JsonKey(name: 'event_types') List<String>? eventTypes,
+      @JsonKey(name: 'bundles') List<BundleModel>? bundles,
+      @JsonKey(name: 'invitation_messages') List<String>? templates,
       @JsonKey(name: 'apple_review') this.appleReview,
       @JsonKey(name: 'phone') this.phone})
       : _eventTypes = eventTypes,
@@ -412,10 +421,10 @@ class _UtilsResponse implements UtilsResponse {
             (identical(other.subscriber, subscriber) ||
                 other.subscriber == subscriber) &&
             const DeepCollectionEquality()
-                .equals(other._eventTypes, _eventTypes) &&
-            const DeepCollectionEquality().equals(other._bundles, _bundles) &&
+                .equals(other.eventTypes, _eventTypes) &&
+            const DeepCollectionEquality().equals(other.bundles, _bundles) &&
             const DeepCollectionEquality()
-                .equals(other._templates, _templates) &&
+                .equals(other.templates, _templates) &&
             (identical(other.appleReview, appleReview) ||
                 other.appleReview == appleReview) &&
             (identical(other.phone, phone) || other.phone == phone));
@@ -423,14 +432,16 @@ class _UtilsResponse implements UtilsResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      subscriber,
-      const DeepCollectionEquality().hash(_eventTypes),
-      const DeepCollectionEquality().hash(_bundles),
-      const DeepCollectionEquality().hash(_templates),
-      appleReview,
-      phone);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        subscriber,
+        const DeepCollectionEquality().hash(_eventTypes),
+        const DeepCollectionEquality().hash(_bundles),
+        const DeepCollectionEquality().hash(_templates),
+        appleReview,
+        phone);
+  }
 
   @override
   String toString() {
@@ -547,30 +558,44 @@ mixin _$SubscriberModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as SubscriberModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is SubscriberModel &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.subscriber, subscriber) ||
-                other.subscriber == subscriber) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.mobile, mobile) || other.mobile == mobile) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.remainingBalance, remainingBalance) ||
-                other.remainingBalance == remainingBalance));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.subscriber, _this.subscriber) ||
+                other.subscriber == _this.subscriber) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.mobile, _this.mobile) ||
+                other.mobile == _this.mobile) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.remainingBalance, _this.remainingBalance) ||
+                other.remainingBalance == _this.remainingBalance));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, subscriber, firstName,
-      lastName, mobile, email, remainingBalance);
+  int get hashCode {
+    final _this = this as SubscriberModel;
+    return Object.hash(
+        runtimeType,
+        _this.name,
+        _this.subscriber,
+        _this.firstName,
+        _this.lastName,
+        _this.mobile,
+        _this.email,
+        _this.remainingBalance);
+  }
 
   @override
   String toString() {
-    return 'SubscriberModel(name: $name, subscriber: $subscriber, firstName: $firstName, lastName: $lastName, mobile: $mobile, email: $email, remainingBalance: $remainingBalance)';
+    final _this = this as SubscriberModel;
+    return 'SubscriberModel(name: ${_this.name}, subscriber: ${_this.subscriber}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, mobile: ${_this.mobile}, email: ${_this.email}, remainingBalance: ${_this.remainingBalance})';
   }
 }
 
@@ -611,7 +636,7 @@ class _$SubscriberModelCopyWithImpl<$Res>
     Object? email = freezed,
     Object? remainingBalance = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(SubscriberModel(
       name: freezed == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -895,8 +920,10 @@ class _SubscriberModel implements SubscriberModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, subscriber, firstName,
-      lastName, mobile, email, remainingBalance);
+  int get hashCode {
+    return Object.hash(runtimeType, name, subscriber, firstName, lastName,
+        mobile, email, remainingBalance);
+  }
 
   @override
   String toString() {
@@ -1007,44 +1034,50 @@ mixin _$SubscriptionModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as SubscriptionModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is SubscriptionModel &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.subscriptionName, subscriptionName) ||
-                other.subscriptionName == subscriptionName) &&
-            (identical(other.maxKroots, maxKroots) ||
-                other.maxKroots == maxKroots) &&
-            (identical(other.durationInDays, durationInDays) ||
-                other.durationInDays == durationInDays) &&
-            (identical(other.csvImport, csvImport) ||
-                other.csvImport == csvImport) &&
-            (identical(other.premiumDesigns, premiumDesigns) ||
-                other.premiumDesigns == premiumDesigns) &&
-            (identical(other.operators, operators) ||
-                other.operators == operators) &&
-            (identical(other.subAccount, subAccount) ||
-                other.subAccount == subAccount) &&
-            (identical(other.price, price) || other.price == price));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.subscriptionName, _this.subscriptionName) ||
+                other.subscriptionName == _this.subscriptionName) &&
+            (identical(other.maxKroots, _this.maxKroots) ||
+                other.maxKroots == _this.maxKroots) &&
+            (identical(other.durationInDays, _this.durationInDays) ||
+                other.durationInDays == _this.durationInDays) &&
+            (identical(other.csvImport, _this.csvImport) ||
+                other.csvImport == _this.csvImport) &&
+            (identical(other.premiumDesigns, _this.premiumDesigns) ||
+                other.premiumDesigns == _this.premiumDesigns) &&
+            (identical(other.operators, _this.operators) ||
+                other.operators == _this.operators) &&
+            (identical(other.subAccount, _this.subAccount) ||
+                other.subAccount == _this.subAccount) &&
+            (identical(other.price, _this.price) ||
+                other.price == _this.price));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      name,
-      subscriptionName,
-      maxKroots,
-      durationInDays,
-      csvImport,
-      premiumDesigns,
-      operators,
-      subAccount,
-      price);
+  int get hashCode {
+    final _this = this as SubscriptionModel;
+    return Object.hash(
+        runtimeType,
+        _this.name,
+        _this.subscriptionName,
+        _this.maxKroots,
+        _this.durationInDays,
+        _this.csvImport,
+        _this.premiumDesigns,
+        _this.operators,
+        _this.subAccount,
+        _this.price);
+  }
 
   @override
   String toString() {
-    return 'SubscriptionModel(name: $name, subscriptionName: $subscriptionName, maxKroots: $maxKroots, durationInDays: $durationInDays, csvImport: $csvImport, premiumDesigns: $premiumDesigns, operators: $operators, subAccount: $subAccount, price: $price)';
+    final _this = this as SubscriptionModel;
+    return 'SubscriptionModel(name: ${_this.name}, subscriptionName: ${_this.subscriptionName}, maxKroots: ${_this.maxKroots}, durationInDays: ${_this.durationInDays}, csvImport: ${_this.csvImport}, premiumDesigns: ${_this.premiumDesigns}, operators: ${_this.operators}, subAccount: ${_this.subAccount}, price: ${_this.price})';
   }
 }
 
@@ -1089,7 +1122,7 @@ class _$SubscriptionModelCopyWithImpl<$Res>
     Object? subAccount = freezed,
     Object? price = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(SubscriptionModel(
       name: freezed == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -1425,17 +1458,19 @@ class _SubscriptionModel implements SubscriptionModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      name,
-      subscriptionName,
-      maxKroots,
-      durationInDays,
-      csvImport,
-      premiumDesigns,
-      operators,
-      subAccount,
-      price);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        name,
+        subscriptionName,
+        maxKroots,
+        durationInDays,
+        csvImport,
+        premiumDesigns,
+        operators,
+        subAccount,
+        price);
+  }
 
   @override
   String toString() {
@@ -1545,21 +1580,28 @@ mixin _$BundleModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as BundleModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is BundleModel &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.price, price) || other.price == price) &&
-            (identical(other.amount, amount) || other.amount == amount));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.price, _this.price) ||
+                other.price == _this.price) &&
+            (identical(other.amount, _this.amount) ||
+                other.amount == _this.amount));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, price, amount);
+  int get hashCode {
+    final _this = this as BundleModel;
+    return Object.hash(runtimeType, _this.name, _this.price, _this.amount);
+  }
 
   @override
   String toString() {
-    return 'BundleModel(name: $name, price: $price, amount: $amount)';
+    final _this = this as BundleModel;
+    return 'BundleModel(name: ${_this.name}, price: ${_this.price}, amount: ${_this.amount})';
   }
 }
 
@@ -1588,7 +1630,7 @@ class _$BundleModelCopyWithImpl<$Res> implements $BundleModelCopyWith<$Res> {
     Object? price = freezed,
     Object? amount = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(BundleModel(
       name: freezed == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -1803,7 +1845,9 @@ class _BundleModel implements BundleModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, price, amount);
+  int get hashCode {
+    return Object.hash(runtimeType, name, price, amount);
+  }
 
   @override
   String toString() {
@@ -1876,27 +1920,33 @@ mixin _$TemplateModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as TemplateModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is TemplateModel &&
-            const DeepCollectionEquality().equals(other.messages, messages) &&
-            (identical(other.hasConfirmButton, hasConfirmButton) ||
-                other.hasConfirmButton == hasConfirmButton) &&
-            (identical(other.hasLocationButton, hasLocationButton) ||
-                other.hasLocationButton == hasLocationButton));
+            const DeepCollectionEquality()
+                .equals(other.messages, _this.messages) &&
+            (identical(other.hasConfirmButton, _this.hasConfirmButton) ||
+                other.hasConfirmButton == _this.hasConfirmButton) &&
+            (identical(other.hasLocationButton, _this.hasLocationButton) ||
+                other.hasLocationButton == _this.hasLocationButton));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(messages),
-      hasConfirmButton,
-      hasLocationButton);
+  int get hashCode {
+    final _this = this as TemplateModel;
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_this.messages),
+        _this.hasConfirmButton,
+        _this.hasLocationButton);
+  }
 
   @override
   String toString() {
-    return 'TemplateModel(messages: $messages, hasConfirmButton: $hasConfirmButton, hasLocationButton: $hasLocationButton)';
+    final _this = this as TemplateModel;
+    return 'TemplateModel(messages: ${_this.messages}, hasConfirmButton: ${_this.hasConfirmButton}, hasLocationButton: ${_this.hasLocationButton})';
   }
 }
 
@@ -1929,7 +1979,7 @@ class _$TemplateModelCopyWithImpl<$Res>
     Object? hasConfirmButton = freezed,
     Object? hasLocationButton = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(TemplateModel(
       messages: freezed == messages
           ? _self.messages
           : messages // ignore: cast_nullable_to_non_nullable
@@ -2122,7 +2172,7 @@ extension TemplateModelPatterns on TemplateModel {
 @JsonSerializable()
 class _TemplateModel implements TemplateModel {
   const _TemplateModel(
-      {final List<String?>? messages,
+      {List<String?>? messages,
       @JsonKey(name: 'has_confirm_button') this.hasConfirmButton,
       @JsonKey(name: 'has_location_button') this.hasLocationButton})
       : _messages = messages;
@@ -2166,7 +2216,7 @@ class _TemplateModel implements TemplateModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _TemplateModel &&
-            const DeepCollectionEquality().equals(other._messages, _messages) &&
+            const DeepCollectionEquality().equals(other.messages, _messages) &&
             (identical(other.hasConfirmButton, hasConfirmButton) ||
                 other.hasConfirmButton == hasConfirmButton) &&
             (identical(other.hasLocationButton, hasLocationButton) ||
@@ -2175,11 +2225,13 @@ class _TemplateModel implements TemplateModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_messages),
-      hasConfirmButton,
-      hasLocationButton);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_messages),
+        hasConfirmButton,
+        hasLocationButton);
+  }
 
   @override
   String toString() {

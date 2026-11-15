@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'template_field_model.dart';
@@ -9,6 +9,7 @@ part of 'template_field_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -40,37 +41,42 @@ mixin _$TemplateFieldModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as TemplateFieldModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is TemplateFieldModel &&
-            (identical(other.fieldName, fieldName) ||
-                other.fieldName == fieldName) &&
-            (identical(other.fieldType, fieldType) ||
-                other.fieldType == fieldType) &&
-            (identical(other.fieldLabel, fieldLabel) ||
-                other.fieldLabel == fieldLabel) &&
+            (identical(other.fieldName, _this.fieldName) ||
+                other.fieldName == _this.fieldName) &&
+            (identical(other.fieldType, _this.fieldType) ||
+                other.fieldType == _this.fieldType) &&
+            (identical(other.fieldLabel, _this.fieldLabel) ||
+                other.fieldLabel == _this.fieldLabel) &&
             const DeepCollectionEquality()
-                .equals(other.selectOptions, selectOptions) &&
-            (identical(other.isRequired, isRequired) ||
-                other.isRequired == isRequired) &&
-            (identical(other.placeholder, placeholder) ||
-                other.placeholder == placeholder));
+                .equals(other.selectOptions, _this.selectOptions) &&
+            (identical(other.isRequired, _this.isRequired) ||
+                other.isRequired == _this.isRequired) &&
+            (identical(other.placeholder, _this.placeholder) ||
+                other.placeholder == _this.placeholder));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      fieldName,
-      fieldType,
-      fieldLabel,
-      const DeepCollectionEquality().hash(selectOptions),
-      isRequired,
-      placeholder);
+  int get hashCode {
+    final _this = this as TemplateFieldModel;
+    return Object.hash(
+        runtimeType,
+        _this.fieldName,
+        _this.fieldType,
+        _this.fieldLabel,
+        const DeepCollectionEquality().hash(_this.selectOptions),
+        _this.isRequired,
+        _this.placeholder);
+  }
 
   @override
   String toString() {
-    return 'TemplateFieldModel(fieldName: $fieldName, fieldType: $fieldType, fieldLabel: $fieldLabel, selectOptions: $selectOptions, isRequired: $isRequired, placeholder: $placeholder)';
+    final _this = this as TemplateFieldModel;
+    return 'TemplateFieldModel(fieldName: ${_this.fieldName}, fieldType: ${_this.fieldType}, fieldLabel: ${_this.fieldLabel}, selectOptions: ${_this.selectOptions}, isRequired: ${_this.isRequired}, placeholder: ${_this.placeholder})';
   }
 }
 
@@ -109,7 +115,7 @@ class _$TemplateFieldModelCopyWithImpl<$Res>
     Object? isRequired = freezed,
     Object? placeholder = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(TemplateFieldModel(
       fieldName: freezed == fieldName
           ? _self.fieldName
           : fieldName // ignore: cast_nullable_to_non_nullable
@@ -326,7 +332,7 @@ class _TemplateFieldModel implements TemplateFieldModel {
       {@JsonKey(name: 'field_name') this.fieldName,
       @JsonKey(name: 'field_type') this.fieldType,
       @JsonKey(name: 'field_label') this.fieldLabel,
-      @JsonKey(name: 'select_options') final List<String>? selectOptions,
+      @JsonKey(name: 'select_options') List<String>? selectOptions,
       @JsonKey(name: 'is_required') @JsonKeyTransform() this.isRequired,
       this.placeholder})
       : _selectOptions = selectOptions;
@@ -387,7 +393,7 @@ class _TemplateFieldModel implements TemplateFieldModel {
             (identical(other.fieldLabel, fieldLabel) ||
                 other.fieldLabel == fieldLabel) &&
             const DeepCollectionEquality()
-                .equals(other._selectOptions, _selectOptions) &&
+                .equals(other.selectOptions, _selectOptions) &&
             (identical(other.isRequired, isRequired) ||
                 other.isRequired == isRequired) &&
             (identical(other.placeholder, placeholder) ||
@@ -396,14 +402,16 @@ class _TemplateFieldModel implements TemplateFieldModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      fieldName,
-      fieldType,
-      fieldLabel,
-      const DeepCollectionEquality().hash(_selectOptions),
-      isRequired,
-      placeholder);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        fieldName,
+        fieldType,
+        fieldLabel,
+        const DeepCollectionEquality().hash(_selectOptions),
+        isRequired,
+        placeholder);
+  }
 
   @override
   String toString() {

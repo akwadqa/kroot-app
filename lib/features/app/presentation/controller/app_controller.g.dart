@@ -10,11 +10,11 @@ part of 'app_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AppController)
-const appControllerProvider = AppControllerProvider._();
+final appControllerProvider = AppControllerProvider._();
 
 final class AppControllerProvider
     extends $AsyncNotifierProvider<AppController, void> {
-  const AppControllerProvider._()
+  AppControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -39,14 +39,13 @@ abstract class _$AppController extends $AsyncNotifier<void> {
   FutureOr<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, void>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AsyncValue<void>, void>,
         AsyncValue<void>,
         Object?,
         Object?>;
-    element.handleValue(ref, null);
+    return element.handleCreate(ref, build);
   }
 }

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'send_guest_message_response.dart';
@@ -9,6 +9,7 @@ part of 'send_guest_message_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -40,29 +41,36 @@ mixin _$SendGuestMessageResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as SendGuestMessageResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is SendGuestMessageResponse &&
-            (identical(other.whatsappNumber, whatsappNumber) ||
-                other.whatsappNumber == whatsappNumber) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.qrCode, qrCode) || other.qrCode == qrCode) &&
-            (identical(other.locationUrl, locationUrl) ||
-                other.locationUrl == locationUrl) &&
-            (identical(other.location, location) ||
-                other.location == location) &&
-            (identical(other.occasionImage, occasionImage) ||
-                other.occasionImage == occasionImage));
+            (identical(other.whatsappNumber, _this.whatsappNumber) ||
+                other.whatsappNumber == _this.whatsappNumber) &&
+            (identical(other.message, _this.message) ||
+                other.message == _this.message) &&
+            (identical(other.qrCode, _this.qrCode) ||
+                other.qrCode == _this.qrCode) &&
+            (identical(other.locationUrl, _this.locationUrl) ||
+                other.locationUrl == _this.locationUrl) &&
+            (identical(other.location, _this.location) ||
+                other.location == _this.location) &&
+            (identical(other.occasionImage, _this.occasionImage) ||
+                other.occasionImage == _this.occasionImage));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, whatsappNumber, message, qrCode,
-      locationUrl, location, occasionImage);
+  int get hashCode {
+    final _this = this as SendGuestMessageResponse;
+    return Object.hash(runtimeType, _this.whatsappNumber, _this.message,
+        _this.qrCode, _this.locationUrl, _this.location, _this.occasionImage);
+  }
 
   @override
   String toString() {
-    return 'SendGuestMessageResponse(whatsappNumber: $whatsappNumber, message: $message, qrCode: $qrCode, locationUrl: $locationUrl, location: $location, occasionImage: $occasionImage)';
+    final _this = this as SendGuestMessageResponse;
+    return 'SendGuestMessageResponse(whatsappNumber: ${_this.whatsappNumber}, message: ${_this.message}, qrCode: ${_this.qrCode}, locationUrl: ${_this.locationUrl}, location: ${_this.location}, occasionImage: ${_this.occasionImage})';
   }
 }
 
@@ -101,7 +109,7 @@ class _$SendGuestMessageResponseCopyWithImpl<$Res>
     Object? location = freezed,
     Object? occasionImage = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(SendGuestMessageResponse(
       whatsappNumber: null == whatsappNumber
           ? _self.whatsappNumber
           : whatsappNumber // ignore: cast_nullable_to_non_nullable
@@ -378,8 +386,10 @@ class _SendGuestMessageResponse implements SendGuestMessageResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, whatsappNumber, message, qrCode,
-      locationUrl, location, occasionImage);
+  int get hashCode {
+    return Object.hash(runtimeType, whatsappNumber, message, qrCode,
+        locationUrl, location, occasionImage);
+  }
 
   @override
   String toString() {

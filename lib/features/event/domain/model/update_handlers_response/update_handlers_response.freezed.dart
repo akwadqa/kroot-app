@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'update_handlers_response.dart';
@@ -9,6 +9,7 @@ part of 'update_handlers_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -31,26 +32,32 @@ mixin _$UpdateHandlersResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as UpdateHandlersResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UpdateHandlersResponse &&
-            const DeepCollectionEquality().equals(other.added, added) &&
+            const DeepCollectionEquality().equals(other.added, _this.added) &&
             const DeepCollectionEquality()
-                .equals(other.duplicates, duplicates) &&
-            const DeepCollectionEquality().equals(other.handlers, handlers));
+                .equals(other.duplicates, _this.duplicates) &&
+            const DeepCollectionEquality()
+                .equals(other.handlers, _this.handlers));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(added),
-      const DeepCollectionEquality().hash(duplicates),
-      const DeepCollectionEquality().hash(handlers));
+  int get hashCode {
+    final _this = this as UpdateHandlersResponse;
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_this.added),
+        const DeepCollectionEquality().hash(_this.duplicates),
+        const DeepCollectionEquality().hash(_this.handlers));
+  }
 
   @override
   String toString() {
-    return 'UpdateHandlersResponse(added: $added, duplicates: $duplicates, handlers: $handlers)';
+    final _this = this as UpdateHandlersResponse;
+    return 'UpdateHandlersResponse(added: ${_this.added}, duplicates: ${_this.duplicates}, handlers: ${_this.handlers})';
   }
 }
 
@@ -83,7 +90,7 @@ class _$UpdateHandlersResponseCopyWithImpl<$Res>
     Object? duplicates = freezed,
     Object? handlers = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(UpdateHandlersResponse(
       added: freezed == added
           ? _self.added
           : added // ignore: cast_nullable_to_non_nullable
@@ -267,9 +274,9 @@ extension UpdateHandlersResponsePatterns on UpdateHandlersResponse {
 @JsonSerializable()
 class _UpdateHandlersResponse implements UpdateHandlersResponse {
   const _UpdateHandlersResponse(
-      {final List<HandlerModel>? added,
-      final List<String>? duplicates,
-      final List<String>? handlers})
+      {List<HandlerModel>? added,
+      List<String>? duplicates,
+      List<String>? handlers})
       : _added = added,
         _duplicates = duplicates,
         _handlers = handlers;
@@ -327,19 +334,21 @@ class _UpdateHandlersResponse implements UpdateHandlersResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _UpdateHandlersResponse &&
-            const DeepCollectionEquality().equals(other._added, _added) &&
+            const DeepCollectionEquality().equals(other.added, _added) &&
             const DeepCollectionEquality()
-                .equals(other._duplicates, _duplicates) &&
-            const DeepCollectionEquality().equals(other._handlers, _handlers));
+                .equals(other.duplicates, _duplicates) &&
+            const DeepCollectionEquality().equals(other.handlers, _handlers));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_added),
-      const DeepCollectionEquality().hash(_duplicates),
-      const DeepCollectionEquality().hash(_handlers));
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_added),
+        const DeepCollectionEquality().hash(_duplicates),
+        const DeepCollectionEquality().hash(_handlers));
+  }
 
   @override
   String toString() {

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'template_categories_mode.dart';
@@ -9,6 +9,7 @@ part of 'template_categories_mode.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -38,35 +39,41 @@ mixin _$TemplateCategoriesModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as TemplateCategoriesModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is TemplateCategoriesModel &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.categoryName, categoryName) ||
-                other.categoryName == categoryName) &&
-            (identical(other.categoryIcon, categoryIcon) ||
-                other.categoryIcon == categoryIcon) &&
-            (identical(other.displayOrder, displayOrder) ||
-                other.displayOrder == displayOrder) &&
-            (identical(other.defaultFontColor, defaultFontColor) ||
-                other.defaultFontColor == defaultFontColor) &&
-            const DeepCollectionEquality().equals(other.filters, filters));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.categoryName, _this.categoryName) ||
+                other.categoryName == _this.categoryName) &&
+            (identical(other.categoryIcon, _this.categoryIcon) ||
+                other.categoryIcon == _this.categoryIcon) &&
+            (identical(other.displayOrder, _this.displayOrder) ||
+                other.displayOrder == _this.displayOrder) &&
+            (identical(other.defaultFontColor, _this.defaultFontColor) ||
+                other.defaultFontColor == _this.defaultFontColor) &&
+            const DeepCollectionEquality()
+                .equals(other.filters, _this.filters));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      name,
-      categoryName,
-      categoryIcon,
-      displayOrder,
-      defaultFontColor,
-      const DeepCollectionEquality().hash(filters));
+  int get hashCode {
+    final _this = this as TemplateCategoriesModel;
+    return Object.hash(
+        runtimeType,
+        _this.name,
+        _this.categoryName,
+        _this.categoryIcon,
+        _this.displayOrder,
+        _this.defaultFontColor,
+        const DeepCollectionEquality().hash(_this.filters));
+  }
 
   @override
   String toString() {
-    return 'TemplateCategoriesModel(name: $name, categoryName: $categoryName, categoryIcon: $categoryIcon, displayOrder: $displayOrder, defaultFontColor: $defaultFontColor, filters: $filters)';
+    final _this = this as TemplateCategoriesModel;
+    return 'TemplateCategoriesModel(name: ${_this.name}, categoryName: ${_this.categoryName}, categoryIcon: ${_this.categoryIcon}, displayOrder: ${_this.displayOrder}, defaultFontColor: ${_this.defaultFontColor}, filters: ${_this.filters})';
   }
 }
 
@@ -105,7 +112,7 @@ class _$TemplateCategoriesModelCopyWithImpl<$Res>
     Object? defaultFontColor = freezed,
     Object? filters = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(TemplateCategoriesModel(
       name: null == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -324,7 +331,7 @@ class _TemplateCategoriesModel implements TemplateCategoriesModel {
       @JsonKey(name: 'category_icon') this.categoryIcon,
       @JsonKey(name: 'display_order') this.displayOrder,
       @JsonKey(name: 'default_font_color') this.defaultFontColor,
-      final List<Filter> filters = const []})
+      List<Filter> filters = const []})
       : _filters = filters;
   factory _TemplateCategoriesModel.fromJson(Map<String, dynamic> json) =>
       _$TemplateCategoriesModelFromJson(json);
@@ -382,19 +389,21 @@ class _TemplateCategoriesModel implements TemplateCategoriesModel {
                 other.displayOrder == displayOrder) &&
             (identical(other.defaultFontColor, defaultFontColor) ||
                 other.defaultFontColor == defaultFontColor) &&
-            const DeepCollectionEquality().equals(other._filters, _filters));
+            const DeepCollectionEquality().equals(other.filters, _filters));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      name,
-      categoryName,
-      categoryIcon,
-      displayOrder,
-      defaultFontColor,
-      const DeepCollectionEquality().hash(_filters));
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        name,
+        categoryName,
+        categoryIcon,
+        displayOrder,
+        defaultFontColor,
+        const DeepCollectionEquality().hash(_filters));
+  }
 
   @override
   String toString() {
@@ -486,22 +495,28 @@ mixin _$Filter {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as Filter;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is Filter &&
-            (identical(other.filterLabel, filterLabel) ||
-                other.filterLabel == filterLabel) &&
-            const DeepCollectionEquality().equals(other.options, options));
+            (identical(other.filterLabel, _this.filterLabel) ||
+                other.filterLabel == _this.filterLabel) &&
+            const DeepCollectionEquality()
+                .equals(other.options, _this.options));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, filterLabel, const DeepCollectionEquality().hash(options));
+  int get hashCode {
+    final _this = this as Filter;
+    return Object.hash(runtimeType, _this.filterLabel,
+        const DeepCollectionEquality().hash(_this.options));
+  }
 
   @override
   String toString() {
-    return 'Filter(filterLabel: $filterLabel, options: $options)';
+    final _this = this as Filter;
+    return 'Filter(filterLabel: ${_this.filterLabel}, options: ${_this.options})';
   }
 }
 
@@ -530,7 +545,7 @@ class _$FilterCopyWithImpl<$Res> implements $FilterCopyWith<$Res> {
     Object? filterLabel = null,
     Object? options = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(Filter(
       filterLabel: null == filterLabel
           ? _self.filterLabel
           : filterLabel // ignore: cast_nullable_to_non_nullable
@@ -711,7 +726,7 @@ extension FilterPatterns on Filter {
 class _Filter implements Filter {
   const _Filter(
       {@JsonKey(name: 'filter_label') required this.filterLabel,
-      final List<Option> options = const []})
+      List<Option> options = const []})
       : _options = options;
   factory _Filter.fromJson(Map<String, dynamic> json) => _$FilterFromJson(json);
 
@@ -749,13 +764,15 @@ class _Filter implements Filter {
             other is _Filter &&
             (identical(other.filterLabel, filterLabel) ||
                 other.filterLabel == filterLabel) &&
-            const DeepCollectionEquality().equals(other._options, _options));
+            const DeepCollectionEquality().equals(other.options, _options));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, filterLabel, const DeepCollectionEquality().hash(_options));
+  int get hashCode {
+    return Object.hash(runtimeType, filterLabel,
+        const DeepCollectionEquality().hash(_options));
+  }
 
   @override
   String toString() {
@@ -821,22 +838,27 @@ mixin _$Option {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as Option;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is Option &&
-            (identical(other.optionValue, optionValue) ||
-                other.optionValue == optionValue) &&
-            (identical(other.optionLabel, optionLabel) ||
-                other.optionLabel == optionLabel));
+            (identical(other.optionValue, _this.optionValue) ||
+                other.optionValue == _this.optionValue) &&
+            (identical(other.optionLabel, _this.optionLabel) ||
+                other.optionLabel == _this.optionLabel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, optionValue, optionLabel);
+  int get hashCode {
+    final _this = this as Option;
+    return Object.hash(runtimeType, _this.optionValue, _this.optionLabel);
+  }
 
   @override
   String toString() {
-    return 'Option(optionValue: $optionValue, optionLabel: $optionLabel)';
+    final _this = this as Option;
+    return 'Option(optionValue: ${_this.optionValue}, optionLabel: ${_this.optionLabel})';
   }
 }
 
@@ -865,7 +887,7 @@ class _$OptionCopyWithImpl<$Res> implements $OptionCopyWith<$Res> {
     Object? optionValue = null,
     Object? optionLabel = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(Option(
       optionValue: null == optionValue
           ? _self.optionValue
           : optionValue // ignore: cast_nullable_to_non_nullable
@@ -1084,7 +1106,9 @@ class _Option implements Option {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, optionValue, optionLabel);
+  int get hashCode {
+    return Object.hash(runtimeType, optionValue, optionLabel);
+  }
 
   @override
   String toString() {

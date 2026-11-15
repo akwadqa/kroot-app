@@ -10,11 +10,11 @@ part of 'home_repositories.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(homeRepository)
-const homeRepositoryProvider = HomeRepositoryProvider._();
+final homeRepositoryProvider = HomeRepositoryProvider._();
 
 final class HomeRepositoryProvider extends $FunctionalProvider<HomeRepositories,
     HomeRepositories, HomeRepositories> with $Provider<HomeRepositories> {
-  const HomeRepositoryProvider._()
+  HomeRepositoryProvider._()
       : super(
           from: null,
           argument: null,

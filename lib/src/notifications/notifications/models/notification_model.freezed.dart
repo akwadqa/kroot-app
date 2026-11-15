@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notification_model.dart';
@@ -9,6 +9,7 @@ part of 'notification_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -35,27 +36,41 @@ mixin _$NotificationModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as NotificationModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is NotificationModel &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.title, title) || other.title == title) &&
-            (identical(other.body, body) || other.body == body) &&
-            (identical(other.type, type) || other.type == type) &&
-            const DeepCollectionEquality().equals(other.data, data) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.isRead, isRead) || other.isRead == isRead));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.body, _this.body) || other.body == _this.body) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            const DeepCollectionEquality().equals(other.data, _this.data) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.isRead, _this.isRead) ||
+                other.isRead == _this.isRead));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, title, body, type,
-      const DeepCollectionEquality().hash(data), createdAt, isRead);
+  int get hashCode {
+    final _this = this as NotificationModel;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.title,
+        _this.body,
+        _this.type,
+        const DeepCollectionEquality().hash(_this.data),
+        _this.createdAt,
+        _this.isRead);
+  }
 
   @override
   String toString() {
-    return 'NotificationModel(id: $id, title: $title, body: $body, type: $type, data: $data, createdAt: $createdAt, isRead: $isRead)';
+    final _this = this as NotificationModel;
+    return 'NotificationModel(id: ${_this.id}, title: ${_this.title}, body: ${_this.body}, type: ${_this.type}, data: ${_this.data}, createdAt: ${_this.createdAt}, isRead: ${_this.isRead})';
   }
 }
 
@@ -96,7 +111,7 @@ class _$NotificationModelCopyWithImpl<$Res>
     Object? createdAt = null,
     Object? isRead = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(NotificationModel(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -303,7 +318,7 @@ class _NotificationModel implements NotificationModel {
       required this.title,
       required this.body,
       required this.type,
-      final Map<String, dynamic>? data,
+      Map<String, dynamic>? data,
       required this.createdAt,
       this.isRead = false})
       : _data = data;
@@ -358,7 +373,7 @@ class _NotificationModel implements NotificationModel {
             (identical(other.title, title) || other.title == title) &&
             (identical(other.body, body) || other.body == body) &&
             (identical(other.type, type) || other.type == type) &&
-            const DeepCollectionEquality().equals(other._data, _data) &&
+            const DeepCollectionEquality().equals(other.data, _data) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.isRead, isRead) || other.isRead == isRead));
@@ -366,8 +381,10 @@ class _NotificationModel implements NotificationModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, title, body, type,
-      const DeepCollectionEquality().hash(_data), createdAt, isRead);
+  int get hashCode {
+    return Object.hash(runtimeType, id, title, body, type,
+        const DeepCollectionEquality().hash(_data), createdAt, isRead);
+  }
 
   @override
   String toString() {

@@ -11,7 +11,7 @@ part of 'contacts_controller.dart';
 /// Device contacts, fetched once and cached for the app lifetime.
 
 @ProviderFor(deviceContacts)
-const deviceContactsProvider = DeviceContactsProvider._();
+final deviceContactsProvider = DeviceContactsProvider._();
 
 /// Device contacts, fetched once and cached for the app lifetime.
 
@@ -19,7 +19,7 @@ final class DeviceContactsProvider extends $FunctionalProvider<
         AsyncValue<List<Contact>>, List<Contact>, FutureOr<List<Contact>>>
     with $FutureModifier<List<Contact>>, $FutureProvider<List<Contact>> {
   /// Device contacts, fetched once and cached for the app lifetime.
-  const DeviceContactsProvider._()
+  DeviceContactsProvider._()
       : super(
           from: null,
           argument: null,
@@ -51,7 +51,7 @@ String _$deviceContactsHash() => r'e70494a1f734ba6957babf5d71d79074d740494c';
 /// [eventId] == null -> create flow, otherwise -> update flow of that event.
 
 @ProviderFor(ContactsController)
-const contactsControllerProvider = ContactsControllerFamily._();
+final contactsControllerProvider = ContactsControllerFamily._();
 
 /// Contacts & guests state for one event flow.
 /// [eventId] == null -> create flow, otherwise -> update flow of that event.
@@ -59,7 +59,7 @@ final class ContactsControllerProvider
     extends $AsyncNotifierProvider<ContactsController, ContactsState> {
   /// Contacts & guests state for one event flow.
   /// [eventId] == null -> create flow, otherwise -> update flow of that event.
-  const ContactsControllerProvider._(
+  ContactsControllerProvider._(
       {required ContactsControllerFamily super.from,
       required String? super.argument})
       : super(
@@ -105,7 +105,7 @@ final class ContactsControllerFamily extends $Family
     with
         $ClassFamilyOverride<ContactsController, AsyncValue<ContactsState>,
             ContactsState, FutureOr<ContactsState>, String?> {
-  const ContactsControllerFamily._()
+  ContactsControllerFamily._()
       : super(
           retry: null,
           name: r'contactsControllerProvider',
@@ -138,16 +138,17 @@ abstract class _$ContactsController extends $AsyncNotifier<ContactsState> {
   );
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(
-      _$args,
-    );
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<ContactsState>, ContactsState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AsyncValue<ContactsState>, ContactsState>,
         AsyncValue<ContactsState>,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(
+        ref,
+        () => build(
+              _$args,
+            ));
   }
 }

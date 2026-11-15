@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'create_account_response.dart';
@@ -9,6 +9,7 @@ part of 'create_account_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -33,27 +34,34 @@ mixin _$CreateAccountResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as CreateAccountResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is CreateAccountResponse &&
-            (identical(other.user_id, user_id) || other.user_id == user_id) &&
-            (identical(other.first_name, first_name) ||
-                other.first_name == first_name) &&
-            (identical(other.last_name, last_name) ||
-                other.last_name == last_name) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.mobile_no, mobile_no) ||
-                other.mobile_no == mobile_no));
+            (identical(other.user_id, _this.user_id) ||
+                other.user_id == _this.user_id) &&
+            (identical(other.first_name, _this.first_name) ||
+                other.first_name == _this.first_name) &&
+            (identical(other.last_name, _this.last_name) ||
+                other.last_name == _this.last_name) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.mobile_no, _this.mobile_no) ||
+                other.mobile_no == _this.mobile_no));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, user_id, first_name, last_name, email, mobile_no);
+  int get hashCode {
+    final _this = this as CreateAccountResponse;
+    return Object.hash(runtimeType, _this.user_id, _this.first_name,
+        _this.last_name, _this.email, _this.mobile_no);
+  }
 
   @override
   String toString() {
-    return 'CreateAccountResponse(user_id: $user_id, first_name: $first_name, last_name: $last_name, email: $email, mobile_no: $mobile_no)';
+    final _this = this as CreateAccountResponse;
+    return 'CreateAccountResponse(user_id: ${_this.user_id}, first_name: ${_this.first_name}, last_name: ${_this.last_name}, email: ${_this.email}, mobile_no: ${_this.mobile_no})';
   }
 }
 
@@ -90,7 +98,7 @@ class _$CreateAccountResponseCopyWithImpl<$Res>
     Object? email = freezed,
     Object? mobile_no = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(CreateAccountResponse(
       user_id: freezed == user_id
           ? _self.user_id
           : user_id // ignore: cast_nullable_to_non_nullable
@@ -337,8 +345,10 @@ class _CreateAccountResponse implements CreateAccountResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, user_id, first_name, last_name, email, mobile_no);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, user_id, first_name, last_name, email, mobile_no);
+  }
 
   @override
   String toString() {

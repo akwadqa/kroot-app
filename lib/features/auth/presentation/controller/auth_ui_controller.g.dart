@@ -10,11 +10,11 @@ part of 'auth_ui_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AuthUiController)
-const authUiControllerProvider = AuthUiControllerProvider._();
+final authUiControllerProvider = AuthUiControllerProvider._();
 
 final class AuthUiControllerProvider
     extends $NotifierProvider<AuthUiController, AuthUiState> {
-  const AuthUiControllerProvider._()
+  AuthUiControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,11 +47,10 @@ abstract class _$AuthUiController extends $Notifier<AuthUiState> {
   AuthUiState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AuthUiState, AuthUiState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AuthUiState, AuthUiState>, AuthUiState, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

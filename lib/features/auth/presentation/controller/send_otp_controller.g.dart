@@ -10,11 +10,11 @@ part of 'send_otp_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(SendOtpController)
-const sendOtpControllerProvider = SendOtpControllerProvider._();
+final sendOtpControllerProvider = SendOtpControllerProvider._();
 
 final class SendOtpControllerProvider
     extends $AsyncNotifierProvider<SendOtpController, SendOtpResponse?> {
-  const SendOtpControllerProvider._()
+  SendOtpControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -39,8 +39,7 @@ abstract class _$SendOtpController extends $AsyncNotifier<SendOtpResponse?> {
   FutureOr<SendOtpResponse?> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<SendOtpResponse?>, SendOtpResponse?>;
     final element = ref.element as $ClassProviderElement<
@@ -48,6 +47,6 @@ abstract class _$SendOtpController extends $AsyncNotifier<SendOtpResponse?> {
         AsyncValue<SendOtpResponse?>,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

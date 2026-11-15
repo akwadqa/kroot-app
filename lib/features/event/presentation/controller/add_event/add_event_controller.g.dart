@@ -10,11 +10,11 @@ part of 'add_event_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AddEventController)
-const addEventControllerProvider = AddEventControllerProvider._();
+final addEventControllerProvider = AddEventControllerProvider._();
 
 final class AddEventControllerProvider
     extends $AsyncNotifierProvider<AddEventController, AddEventState> {
-  const AddEventControllerProvider._()
+  AddEventControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -40,14 +40,13 @@ abstract class _$AddEventController extends $AsyncNotifier<AddEventState> {
   FutureOr<AddEventState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<AddEventState>, AddEventState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AsyncValue<AddEventState>, AddEventState>,
         AsyncValue<AddEventState>,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

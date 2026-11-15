@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'create_event_response.dart';
@@ -9,6 +9,7 @@ part of 'create_event_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -33,22 +34,30 @@ mixin _$CreateEventResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as CreateEventResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is CreateEventResponse &&
-            (identical(other.eventId, eventId) || other.eventId == eventId) &&
-            (identical(other.occasionId, occasionId) ||
-                other.occasionId == occasionId) &&
-            (identical(other.image, image) || other.image == image));
+            (identical(other.eventId, _this.eventId) ||
+                other.eventId == _this.eventId) &&
+            (identical(other.occasionId, _this.occasionId) ||
+                other.occasionId == _this.occasionId) &&
+            (identical(other.image, _this.image) ||
+                other.image == _this.image));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, eventId, occasionId, image);
+  int get hashCode {
+    final _this = this as CreateEventResponse;
+    return Object.hash(
+        runtimeType, _this.eventId, _this.occasionId, _this.image);
+  }
 
   @override
   String toString() {
-    return 'CreateEventResponse(eventId: $eventId, occasionId: $occasionId, image: $image)';
+    final _this = this as CreateEventResponse;
+    return 'CreateEventResponse(eventId: ${_this.eventId}, occasionId: ${_this.occasionId}, image: ${_this.image})';
   }
 }
 
@@ -81,7 +90,7 @@ class _$CreateEventResponseCopyWithImpl<$Res>
     Object? occasionId = freezed,
     Object? image = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(CreateEventResponse(
       eventId: freezed == eventId
           ? _self.eventId
           : eventId // ignore: cast_nullable_to_non_nullable
@@ -309,7 +318,9 @@ class _CreateEventResponse implements CreateEventResponse {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, eventId, occasionId, image);
+  int get hashCode {
+    return Object.hash(runtimeType, eventId, occasionId, image);
+  }
 
   @override
   String toString() {

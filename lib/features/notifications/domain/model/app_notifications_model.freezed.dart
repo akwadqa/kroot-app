@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'app_notifications_model.dart';
@@ -9,6 +9,7 @@ part of 'app_notifications_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -42,32 +43,46 @@ mixin _$AppNotificationsModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as AppNotificationsModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AppNotificationsModel &&
-            (identical(other.appMessageId, appMessageId) ||
-                other.appMessageId == appMessageId) &&
-            (identical(other.appMessageTitle, appMessageTitle) ||
-                other.appMessageTitle == appMessageTitle) &&
-            (identical(other.appMessageIcon, appMessageIcon) ||
-                other.appMessageIcon == appMessageIcon) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.item, item) || other.item == item) &&
-            (identical(other.publishedOn, publishedOn) ||
-                other.publishedOn == publishedOn) &&
-            (identical(other.expiryDate, expiryDate) ||
-                other.expiryDate == expiryDate) &&
-            (identical(other.content, content) || other.content == content));
+            (identical(other.appMessageId, _this.appMessageId) ||
+                other.appMessageId == _this.appMessageId) &&
+            (identical(other.appMessageTitle, _this.appMessageTitle) ||
+                other.appMessageTitle == _this.appMessageTitle) &&
+            (identical(other.appMessageIcon, _this.appMessageIcon) ||
+                other.appMessageIcon == _this.appMessageIcon) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.item, _this.item) || other.item == _this.item) &&
+            (identical(other.publishedOn, _this.publishedOn) ||
+                other.publishedOn == _this.publishedOn) &&
+            (identical(other.expiryDate, _this.expiryDate) ||
+                other.expiryDate == _this.expiryDate) &&
+            (identical(other.content, _this.content) ||
+                other.content == _this.content));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, appMessageId, appMessageTitle,
-      appMessageIcon, type, item, publishedOn, expiryDate, content);
+  int get hashCode {
+    final _this = this as AppNotificationsModel;
+    return Object.hash(
+        runtimeType,
+        _this.appMessageId,
+        _this.appMessageTitle,
+        _this.appMessageIcon,
+        _this.type,
+        _this.item,
+        _this.publishedOn,
+        _this.expiryDate,
+        _this.content);
+  }
 
   @override
   String toString() {
-    return 'AppNotificationsModel(appMessageId: $appMessageId, appMessageTitle: $appMessageTitle, appMessageIcon: $appMessageIcon, type: $type, item: $item, publishedOn: $publishedOn, expiryDate: $expiryDate, content: $content)';
+    final _this = this as AppNotificationsModel;
+    return 'AppNotificationsModel(appMessageId: ${_this.appMessageId}, appMessageTitle: ${_this.appMessageTitle}, appMessageIcon: ${_this.appMessageIcon}, type: ${_this.type}, item: ${_this.item}, publishedOn: ${_this.publishedOn}, expiryDate: ${_this.expiryDate}, content: ${_this.content})';
   }
 }
 
@@ -110,7 +125,7 @@ class _$AppNotificationsModelCopyWithImpl<$Res>
     Object? expiryDate = freezed,
     Object? content = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(AppNotificationsModel(
       appMessageId: null == appMessageId
           ? _self.appMessageId
           : appMessageId // ignore: cast_nullable_to_non_nullable
@@ -431,8 +446,10 @@ class _AppNotificationsModel implements AppNotificationsModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, appMessageId, appMessageTitle,
-      appMessageIcon, type, item, publishedOn, expiryDate, content);
+  int get hashCode {
+    return Object.hash(runtimeType, appMessageId, appMessageTitle,
+        appMessageIcon, type, item, publishedOn, expiryDate, content);
+  }
 
   @override
   String toString() {

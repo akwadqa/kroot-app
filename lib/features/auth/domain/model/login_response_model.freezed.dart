@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'login_response_model.dart';
@@ -9,6 +9,7 @@ part of 'login_response_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,22 +35,29 @@ mixin _$LoginResponseModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as LoginResponseModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is LoginResponseModel &&
-            (identical(other.token, token) || other.token == token) &&
-            (identical(other.fullName, fullName) ||
-                other.fullName == fullName) &&
-            (identical(other.email, email) || other.email == email));
+            (identical(other.token, _this.token) ||
+                other.token == _this.token) &&
+            (identical(other.fullName, _this.fullName) ||
+                other.fullName == _this.fullName) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, token, fullName, email);
+  int get hashCode {
+    final _this = this as LoginResponseModel;
+    return Object.hash(runtimeType, _this.token, _this.fullName, _this.email);
+  }
 
   @override
   String toString() {
-    return 'LoginResponseModel(token: $token, fullName: $fullName, email: $email)';
+    final _this = this as LoginResponseModel;
+    return 'LoginResponseModel(token: ${_this.token}, fullName: ${_this.fullName}, email: ${_this.email})';
   }
 }
 
@@ -82,7 +90,7 @@ class _$LoginResponseModelCopyWithImpl<$Res>
     Object? fullName = freezed,
     Object? email = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(LoginResponseModel(
       token: null == token
           ? _self.token
           : token // ignore: cast_nullable_to_non_nullable
@@ -316,7 +324,9 @@ class _LoginResponseModel implements LoginResponseModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, token, fullName, email);
+  int get hashCode {
+    return Object.hash(runtimeType, token, fullName, email);
+  }
 
   @override
   String toString() {

@@ -10,11 +10,11 @@ part of 'dio_client.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(dio)
-const dioProvider = DioProvider._();
+final dioProvider = DioProvider._();
 
 final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
-  const DioProvider._()
+  DioProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,16 +47,16 @@ final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioHash() => r'b2c8d0ea919b9569d954884c6b6d80548387d8a2';
+String _$dioHash() => r'8ff24bd544ed027741e611e68c5ccbacaf207138';
 
 @ProviderFor(networkService)
-const networkServiceProvider = NetworkServiceFamily._();
+final networkServiceProvider = NetworkServiceFamily._();
 
 final class NetworkServiceProvider extends $FunctionalProvider<
     NetworkService<dynamic>,
     NetworkService<dynamic>,
     NetworkService<dynamic>> with $Provider<NetworkService<dynamic>> {
-  const NetworkServiceProvider._(
+  NetworkServiceProvider._(
       {required NetworkServiceFamily super.from, required Dio? super.argument})
       : super(
           retry: null,
@@ -114,7 +114,7 @@ String _$networkServiceHash() => r'7aecc727f9e648c49709ba09cd80c82e38d00614';
 
 final class NetworkServiceFamily extends $Family
     with $FunctionalFamilyOverride<NetworkService<dynamic>, Dio?> {
-  const NetworkServiceFamily._()
+  NetworkServiceFamily._()
       : super(
           retry: null,
           name: r'networkServiceProvider',

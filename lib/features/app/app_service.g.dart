@@ -10,10 +10,10 @@ part of 'app_service.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AppService)
-const appServiceProvider = AppServiceProvider._();
+final appServiceProvider = AppServiceProvider._();
 
 final class AppServiceProvider extends $NotifierProvider<AppService, void> {
-  const AppServiceProvider._()
+  AppServiceProvider._()
       : super(
           from: null,
           argument: null,
@@ -46,11 +46,10 @@ abstract class _$AppService extends $Notifier<void> {
   void build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<void, void>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<void, void>, void, Object?, Object?>;
-    element.handleValue(ref, null);
+    return element.handleCreate(ref, build);
   }
 }

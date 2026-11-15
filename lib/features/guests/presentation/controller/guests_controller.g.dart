@@ -10,11 +10,11 @@ part of 'guests_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(GuestsController)
-const guestsControllerProvider = GuestsControllerProvider._();
+final guestsControllerProvider = GuestsControllerProvider._();
 
 final class GuestsControllerProvider
     extends $AsyncNotifierProvider<GuestsController, GuestsState> {
-  const GuestsControllerProvider._()
+  GuestsControllerProvider._()
       : super(
           from: null,
           argument: null,
@@ -33,20 +33,19 @@ final class GuestsControllerProvider
   GuestsController create() => GuestsController();
 }
 
-String _$guestsControllerHash() => r'ae015f937ec2f8a1cdb2a4a815253d4d763dbeb5';
+String _$guestsControllerHash() => r'ed5e257a764b0edebf6016c57cff5fc545d01854';
 
 abstract class _$GuestsController extends $AsyncNotifier<GuestsState> {
   FutureOr<GuestsState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<GuestsState>, GuestsState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AsyncValue<GuestsState>, GuestsState>,
         AsyncValue<GuestsState>,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

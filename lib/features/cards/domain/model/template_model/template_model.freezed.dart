@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'template_model.dart';
@@ -9,6 +9,7 @@ part of 'template_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,25 +35,31 @@ mixin _$InvitationTemplateModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as InvitationTemplateModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is InvitationTemplateModel &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.price, price) || other.price == price) &&
-            (identical(other.templateName, templateName) ||
-                other.templateName == templateName) &&
-            (identical(other.sampleImage, sampleImage) ||
-                other.sampleImage == sampleImage));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.price, _this.price) ||
+                other.price == _this.price) &&
+            (identical(other.templateName, _this.templateName) ||
+                other.templateName == _this.templateName) &&
+            (identical(other.sampleImage, _this.sampleImage) ||
+                other.sampleImage == _this.sampleImage));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, price, templateName, sampleImage);
+  int get hashCode {
+    final _this = this as InvitationTemplateModel;
+    return Object.hash(runtimeType, _this.name, _this.price, _this.templateName,
+        _this.sampleImage);
+  }
 
   @override
   String toString() {
-    return 'InvitationTemplateModel(name: $name, price: $price, templateName: $templateName, sampleImage: $sampleImage)';
+    final _this = this as InvitationTemplateModel;
+    return 'InvitationTemplateModel(name: ${_this.name}, price: ${_this.price}, templateName: ${_this.templateName}, sampleImage: ${_this.sampleImage})';
   }
 }
 
@@ -87,7 +94,7 @@ class _$InvitationTemplateModelCopyWithImpl<$Res>
     Object? templateName = null,
     Object? sampleImage = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(InvitationTemplateModel(
       name: null == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -336,8 +343,9 @@ class _InvitationTemplateModel implements InvitationTemplateModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, price, templateName, sampleImage);
+  int get hashCode {
+    return Object.hash(runtimeType, name, price, templateName, sampleImage);
+  }
 
   @override
   String toString() {

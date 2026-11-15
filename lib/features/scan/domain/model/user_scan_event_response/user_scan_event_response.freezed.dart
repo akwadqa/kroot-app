@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_scan_event_response.dart';
@@ -9,6 +9,7 @@ part of 'user_scan_event_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -30,20 +31,25 @@ mixin _$UserScanEventResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as UserScanEventResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UserScanEventResponse &&
-            const DeepCollectionEquality().equals(other.events, events));
+            const DeepCollectionEquality().equals(other.events, _this.events));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(events));
+  int get hashCode {
+    final _this = this as UserScanEventResponse;
+    return Object.hash(
+        runtimeType, const DeepCollectionEquality().hash(_this.events));
+  }
 
   @override
   String toString() {
-    return 'UserScanEventResponse(events: $events)';
+    final _this = this as UserScanEventResponse;
+    return 'UserScanEventResponse(events: ${_this.events})';
   }
 }
 
@@ -71,7 +77,7 @@ class _$UserScanEventResponseCopyWithImpl<$Res>
   $Res call({
     Object? events = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(UserScanEventResponse(
       events: null == events
           ? _self.events
           : events // ignore: cast_nullable_to_non_nullable
@@ -243,7 +249,7 @@ extension UserScanEventResponsePatterns on UserScanEventResponse {
 @JsonSerializable()
 class _UserScanEventResponse implements UserScanEventResponse {
   const _UserScanEventResponse(
-      {@JsonKey(name: 'events') required final List<EventModel> events})
+      {@JsonKey(name: 'events') required List<EventModel> events})
       : _events = events;
   factory _UserScanEventResponse.fromJson(Map<String, dynamic> json) =>
       _$UserScanEventResponseFromJson(json);
@@ -278,13 +284,15 @@ class _UserScanEventResponse implements UserScanEventResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _UserScanEventResponse &&
-            const DeepCollectionEquality().equals(other._events, _events));
+            const DeepCollectionEquality().equals(other.events, _events));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_events));
+  int get hashCode {
+    return Object.hash(
+        runtimeType, const DeepCollectionEquality().hash(_events));
+  }
 
   @override
   String toString() {

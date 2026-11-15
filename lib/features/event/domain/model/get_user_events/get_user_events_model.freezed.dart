@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'get_user_events_model.dart';
@@ -9,6 +9,7 @@ part of 'get_user_events_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,26 +35,31 @@ mixin _$GetUserEventsModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as GetUserEventsModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is GetUserEventsModel &&
-            const DeepCollectionEquality().equals(other.events, events) &&
-            const DeepCollectionEquality().equals(other.kroot, kroot) &&
+            const DeepCollectionEquality().equals(other.events, _this.events) &&
+            const DeepCollectionEquality().equals(other.kroot, _this.kroot) &&
             const DeepCollectionEquality()
-                .equals(other.categories, categories));
+                .equals(other.categories, _this.categories));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(events),
-      const DeepCollectionEquality().hash(kroot),
-      const DeepCollectionEquality().hash(categories));
+  int get hashCode {
+    final _this = this as GetUserEventsModel;
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_this.events),
+        const DeepCollectionEquality().hash(_this.kroot),
+        const DeepCollectionEquality().hash(_this.categories));
+  }
 
   @override
   String toString() {
-    return 'GetUserEventsModel(events: $events, kroot: $kroot, categories: $categories)';
+    final _this = this as GetUserEventsModel;
+    return 'GetUserEventsModel(events: ${_this.events}, kroot: ${_this.kroot}, categories: ${_this.categories})';
   }
 }
 
@@ -86,7 +92,7 @@ class _$GetUserEventsModelCopyWithImpl<$Res>
     Object? kroot = freezed,
     Object? categories = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(GetUserEventsModel(
       events: freezed == events
           ? _self.events
           : events // ignore: cast_nullable_to_non_nullable
@@ -276,9 +282,9 @@ extension GetUserEventsModelPatterns on GetUserEventsModel {
 @JsonSerializable()
 class _GetUserEventsModel implements GetUserEventsModel {
   const _GetUserEventsModel(
-      {@JsonKey(name: 'event') final List<EventModel>? events,
-      @JsonKey(name: 'kroot') final List<ConfirmPreviewCardResponse>? kroot,
-      @JsonKey(name: 'categories') final List<String>? categories})
+      {@JsonKey(name: 'event') List<EventModel>? events,
+      @JsonKey(name: 'kroot') List<ConfirmPreviewCardResponse>? kroot,
+      @JsonKey(name: 'categories') List<String>? categories})
       : _events = events,
         _kroot = kroot,
         _categories = categories;
@@ -338,19 +344,21 @@ class _GetUserEventsModel implements GetUserEventsModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _GetUserEventsModel &&
-            const DeepCollectionEquality().equals(other._events, _events) &&
-            const DeepCollectionEquality().equals(other._kroot, _kroot) &&
+            const DeepCollectionEquality().equals(other.events, _events) &&
+            const DeepCollectionEquality().equals(other.kroot, _kroot) &&
             const DeepCollectionEquality()
-                .equals(other._categories, _categories));
+                .equals(other.categories, _categories));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_events),
-      const DeepCollectionEquality().hash(_kroot),
-      const DeepCollectionEquality().hash(_categories));
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_events),
+        const DeepCollectionEquality().hash(_kroot),
+        const DeepCollectionEquality().hash(_categories));
+  }
 
   @override
   String toString() {
@@ -430,9 +438,7 @@ mixin _$EventModel {
   @JsonKey(name: 'invitation_message')
   String? get inviteMessage;
   @JsonKey(includeFromJson: false)
-  File? get image; // @JsonKey(name: 'invite_template') String? inviteTemplate,
-// @JsonKey(name: 'confirmed_template') String? confirmedTemplate,
-// @JsonKey(name: 'declined_template') String? declinedTemplate,
+  File? get image;
   @JsonKey(name: 'workflow_state')
   String? get workflowState;
   @JsonKey(name: 'has_confirm_button')
@@ -461,76 +467,88 @@ mixin _$EventModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as EventModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is EventModel &&
-            (identical(other.occasionId, occasionId) ||
-                other.occasionId == occasionId) &&
-            (identical(other.title, title) || other.title == title) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.date, date) || other.date == date) &&
-            (identical(other.language, language) ||
-                other.language == language) &&
-            (identical(other.role, role) || other.role == role) &&
-            (identical(other.mapLongitude, mapLongitude) ||
-                other.mapLongitude == mapLongitude) &&
-            (identical(other.mapLatitude, mapLatitude) ||
-                other.mapLatitude == mapLatitude) &&
-            (identical(other.locationName, locationName) ||
-                other.locationName == locationName) &&
-            (identical(other.showQr, showQr) || other.showQr == showQr) &&
-            (identical(other.imageUrl, imageUrl) ||
-                other.imageUrl == imageUrl) &&
-            (identical(other.qrDelivery, qrDelivery) ||
-                other.qrDelivery == qrDelivery) &&
-            (identical(other.inviteMessage, inviteMessage) ||
-                other.inviteMessage == inviteMessage) &&
-            (identical(other.image, image) || other.image == image) &&
-            (identical(other.workflowState, workflowState) ||
-                other.workflowState == workflowState) &&
-            (identical(other.hasConfirmationButton, hasConfirmationButton) ||
-                other.hasConfirmationButton == hasConfirmationButton) &&
-            (identical(other.hasLocationButton, hasLocationButton) ||
-                other.hasLocationButton == hasLocationButton) &&
-            (identical(other.status, status) || other.status == status) &&
-            (identical(other.guestReport, guestReport) ||
-                other.guestReport == guestReport) &&
-            const DeepCollectionEquality().equals(other.guests, guests) &&
-            const DeepCollectionEquality().equals(other.operators, operators) &&
-            const DeepCollectionEquality().equals(other.handlers, handlers));
+            (identical(other.occasionId, _this.occasionId) ||
+                other.occasionId == _this.occasionId) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.date, _this.date) || other.date == _this.date) &&
+            (identical(other.language, _this.language) ||
+                other.language == _this.language) &&
+            (identical(other.role, _this.role) || other.role == _this.role) &&
+            (identical(other.mapLongitude, _this.mapLongitude) ||
+                other.mapLongitude == _this.mapLongitude) &&
+            (identical(other.mapLatitude, _this.mapLatitude) ||
+                other.mapLatitude == _this.mapLatitude) &&
+            (identical(other.locationName, _this.locationName) ||
+                other.locationName == _this.locationName) &&
+            (identical(other.showQr, _this.showQr) ||
+                other.showQr == _this.showQr) &&
+            (identical(other.imageUrl, _this.imageUrl) ||
+                other.imageUrl == _this.imageUrl) &&
+            (identical(other.qrDelivery, _this.qrDelivery) ||
+                other.qrDelivery == _this.qrDelivery) &&
+            (identical(other.inviteMessage, _this.inviteMessage) ||
+                other.inviteMessage == _this.inviteMessage) &&
+            (identical(other.image, _this.image) ||
+                other.image == _this.image) &&
+            (identical(other.workflowState, _this.workflowState) ||
+                other.workflowState == _this.workflowState) &&
+            (identical(
+                    other.hasConfirmationButton, _this.hasConfirmationButton) ||
+                other.hasConfirmationButton == _this.hasConfirmationButton) &&
+            (identical(other.hasLocationButton, _this.hasLocationButton) ||
+                other.hasLocationButton == _this.hasLocationButton) &&
+            (identical(other.status, _this.status) ||
+                other.status == _this.status) &&
+            (identical(other.guestReport, _this.guestReport) ||
+                other.guestReport == _this.guestReport) &&
+            const DeepCollectionEquality().equals(other.guests, _this.guests) &&
+            const DeepCollectionEquality()
+                .equals(other.operators, _this.operators) &&
+            const DeepCollectionEquality()
+                .equals(other.handlers, _this.handlers));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hashAll([
-        runtimeType,
-        occasionId,
-        title,
-        type,
-        date,
-        language,
-        role,
-        mapLongitude,
-        mapLatitude,
-        locationName,
-        showQr,
-        imageUrl,
-        qrDelivery,
-        inviteMessage,
-        image,
-        workflowState,
-        hasConfirmationButton,
-        hasLocationButton,
-        status,
-        guestReport,
-        const DeepCollectionEquality().hash(guests),
-        const DeepCollectionEquality().hash(operators),
-        const DeepCollectionEquality().hash(handlers)
-      ]);
+  int get hashCode {
+    final _this = this as EventModel;
+    return Object.hashAll([
+      runtimeType,
+      _this.occasionId,
+      _this.title,
+      _this.type,
+      _this.date,
+      _this.language,
+      _this.role,
+      _this.mapLongitude,
+      _this.mapLatitude,
+      _this.locationName,
+      _this.showQr,
+      _this.imageUrl,
+      _this.qrDelivery,
+      _this.inviteMessage,
+      _this.image,
+      _this.workflowState,
+      _this.hasConfirmationButton,
+      _this.hasLocationButton,
+      _this.status,
+      _this.guestReport,
+      const DeepCollectionEquality().hash(_this.guests),
+      const DeepCollectionEquality().hash(_this.operators),
+      const DeepCollectionEquality().hash(_this.handlers)
+    ]);
+  }
 
   @override
   String toString() {
-    return 'EventModel(occasionId: $occasionId, title: $title, type: $type, date: $date, language: $language, role: $role, mapLongitude: $mapLongitude, mapLatitude: $mapLatitude, locationName: $locationName, showQr: $showQr, imageUrl: $imageUrl, qrDelivery: $qrDelivery, inviteMessage: $inviteMessage, image: $image, workflowState: $workflowState, hasConfirmationButton: $hasConfirmationButton, hasLocationButton: $hasLocationButton, status: $status, guestReport: $guestReport, guests: $guests, operators: $operators, handlers: $handlers)';
+    final _this = this as EventModel;
+    return 'EventModel(occasionId: ${_this.occasionId}, title: ${_this.title}, type: ${_this.type}, date: ${_this.date}, language: ${_this.language}, role: ${_this.role}, mapLongitude: ${_this.mapLongitude}, mapLatitude: ${_this.mapLatitude}, locationName: ${_this.locationName}, showQr: ${_this.showQr}, imageUrl: ${_this.imageUrl}, qrDelivery: ${_this.qrDelivery}, inviteMessage: ${_this.inviteMessage}, image: ${_this.image}, workflowState: ${_this.workflowState}, hasConfirmationButton: ${_this.hasConfirmationButton}, hasLocationButton: ${_this.hasLocationButton}, status: ${_this.status}, guestReport: ${_this.guestReport}, guests: ${_this.guests}, operators: ${_this.operators}, handlers: ${_this.handlers})';
   }
 }
 
@@ -602,7 +620,7 @@ class _$EventModelCopyWithImpl<$Res> implements $EventModelCopyWith<$Res> {
     Object? operators = freezed,
     Object? handlers = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(EventModel(
       occasionId: freezed == occasionId
           ? _self.occasionId
           : occasionId // ignore: cast_nullable_to_non_nullable
@@ -1024,9 +1042,9 @@ class _EventModel implements EventModel {
       @JsonKey(name: 'has_location_button') this.hasLocationButton,
       this.status,
       @JsonKey(name: 'guest_report') this.guestReport,
-      @JsonKey(name: 'guests') final List<GuestModel>? guests,
-      @JsonKey(name: 'operators') final List<HandlerModel>? operators,
-      @JsonKey(name: 'handlers') final List<HandlerModel>? handlers})
+      @JsonKey(name: 'guests') List<GuestModel>? guests,
+      @JsonKey(name: 'operators') List<HandlerModel>? operators,
+      @JsonKey(name: 'handlers') List<HandlerModel>? handlers})
       : _guests = guests,
         _operators = operators,
         _handlers = handlers;
@@ -1070,9 +1088,6 @@ class _EventModel implements EventModel {
   @override
   @JsonKey(includeFromJson: false)
   final File? image;
-// @JsonKey(name: 'invite_template') String? inviteTemplate,
-// @JsonKey(name: 'confirmed_template') String? confirmedTemplate,
-// @JsonKey(name: 'declined_template') String? declinedTemplate,
   @override
   @JsonKey(name: 'workflow_state')
   final String? workflowState;
@@ -1171,39 +1186,41 @@ class _EventModel implements EventModel {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.guestReport, guestReport) ||
                 other.guestReport == guestReport) &&
-            const DeepCollectionEquality().equals(other._guests, _guests) &&
+            const DeepCollectionEquality().equals(other.guests, _guests) &&
             const DeepCollectionEquality()
-                .equals(other._operators, _operators) &&
-            const DeepCollectionEquality().equals(other._handlers, _handlers));
+                .equals(other.operators, _operators) &&
+            const DeepCollectionEquality().equals(other.handlers, _handlers));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hashAll([
-        runtimeType,
-        occasionId,
-        title,
-        type,
-        date,
-        language,
-        role,
-        mapLongitude,
-        mapLatitude,
-        locationName,
-        showQr,
-        imageUrl,
-        qrDelivery,
-        inviteMessage,
-        image,
-        workflowState,
-        hasConfirmationButton,
-        hasLocationButton,
-        status,
-        guestReport,
-        const DeepCollectionEquality().hash(_guests),
-        const DeepCollectionEquality().hash(_operators),
-        const DeepCollectionEquality().hash(_handlers)
-      ]);
+  int get hashCode {
+    return Object.hashAll([
+      runtimeType,
+      occasionId,
+      title,
+      type,
+      date,
+      language,
+      role,
+      mapLongitude,
+      mapLatitude,
+      locationName,
+      showQr,
+      imageUrl,
+      qrDelivery,
+      inviteMessage,
+      image,
+      workflowState,
+      hasConfirmationButton,
+      hasLocationButton,
+      status,
+      guestReport,
+      const DeepCollectionEquality().hash(_guests),
+      const DeepCollectionEquality().hash(_operators),
+      const DeepCollectionEquality().hash(_handlers)
+    ]);
+  }
 
   @override
   String toString() {
@@ -1419,30 +1436,45 @@ mixin _$GuestReportModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as GuestReportModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is GuestReportModel &&
-            (identical(other.totalInvitees, totalInvitees) ||
-                other.totalInvitees == totalInvitees) &&
-            (identical(other.notSent, notSent) || other.notSent == notSent) &&
-            (identical(other.pending, pending) || other.pending == pending) &&
-            (identical(other.confirmed, confirmed) ||
-                other.confirmed == confirmed) &&
-            (identical(other.declined, declined) ||
-                other.declined == declined) &&
-            (identical(other.failed, failed) || other.failed == failed) &&
-            (identical(other.scannedCount, scannedCount) ||
-                other.scannedCount == scannedCount));
+            (identical(other.totalInvitees, _this.totalInvitees) ||
+                other.totalInvitees == _this.totalInvitees) &&
+            (identical(other.notSent, _this.notSent) ||
+                other.notSent == _this.notSent) &&
+            (identical(other.pending, _this.pending) ||
+                other.pending == _this.pending) &&
+            (identical(other.confirmed, _this.confirmed) ||
+                other.confirmed == _this.confirmed) &&
+            (identical(other.declined, _this.declined) ||
+                other.declined == _this.declined) &&
+            (identical(other.failed, _this.failed) ||
+                other.failed == _this.failed) &&
+            (identical(other.scannedCount, _this.scannedCount) ||
+                other.scannedCount == _this.scannedCount));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, totalInvitees, notSent, pending,
-      confirmed, declined, failed, scannedCount);
+  int get hashCode {
+    final _this = this as GuestReportModel;
+    return Object.hash(
+        runtimeType,
+        _this.totalInvitees,
+        _this.notSent,
+        _this.pending,
+        _this.confirmed,
+        _this.declined,
+        _this.failed,
+        _this.scannedCount);
+  }
 
   @override
   String toString() {
-    return 'GuestReportModel(totalInvitees: $totalInvitees, notSent: $notSent, pending: $pending, confirmed: $confirmed, declined: $declined, failed: $failed, scannedCount: $scannedCount)';
+    final _this = this as GuestReportModel;
+    return 'GuestReportModel(totalInvitees: ${_this.totalInvitees}, notSent: ${_this.notSent}, pending: ${_this.pending}, confirmed: ${_this.confirmed}, declined: ${_this.declined}, failed: ${_this.failed}, scannedCount: ${_this.scannedCount})';
   }
 }
 
@@ -1483,7 +1515,7 @@ class _$GuestReportModelCopyWithImpl<$Res>
     Object? failed = freezed,
     Object? scannedCount = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(GuestReportModel(
       totalInvitees: freezed == totalInvitees
           ? _self.totalInvitees
           : totalInvitees // ignore: cast_nullable_to_non_nullable
@@ -1771,8 +1803,10 @@ class _GuestReportModel implements GuestReportModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, totalInvitees, notSent, pending,
-      confirmed, declined, failed, scannedCount);
+  int get hashCode {
+    return Object.hash(runtimeType, totalInvitees, notSent, pending, confirmed,
+        declined, failed, scannedCount);
+  }
 
   @override
   String toString() {
@@ -1883,34 +1917,48 @@ mixin _$GuestModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as GuestModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is GuestModel &&
-            (identical(other.inviteeId, inviteeId) ||
-                other.inviteeId == inviteeId) &&
-            (identical(other.fullName, fullName) ||
-                other.fullName == fullName) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.whatsappNumber, whatsappNumber) ||
-                other.whatsappNumber == whatsappNumber) &&
-            (identical(other.partySize, partySize) ||
-                other.partySize == partySize) &&
-            (identical(other.rsvpStatus, rsvpStatus) ||
-                other.rsvpStatus == rsvpStatus) &&
-            (identical(other.replied, replied) || other.replied == replied));
+            (identical(other.inviteeId, _this.inviteeId) ||
+                other.inviteeId == _this.inviteeId) &&
+            (identical(other.fullName, _this.fullName) ||
+                other.fullName == _this.fullName) &&
+            (identical(other.firstName, _this.firstName) ||
+                other.firstName == _this.firstName) &&
+            (identical(other.lastName, _this.lastName) ||
+                other.lastName == _this.lastName) &&
+            (identical(other.whatsappNumber, _this.whatsappNumber) ||
+                other.whatsappNumber == _this.whatsappNumber) &&
+            (identical(other.partySize, _this.partySize) ||
+                other.partySize == _this.partySize) &&
+            (identical(other.rsvpStatus, _this.rsvpStatus) ||
+                other.rsvpStatus == _this.rsvpStatus) &&
+            (identical(other.replied, _this.replied) ||
+                other.replied == _this.replied));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, inviteeId, fullName, firstName,
-      lastName, whatsappNumber, partySize, rsvpStatus, replied);
+  int get hashCode {
+    final _this = this as GuestModel;
+    return Object.hash(
+        runtimeType,
+        _this.inviteeId,
+        _this.fullName,
+        _this.firstName,
+        _this.lastName,
+        _this.whatsappNumber,
+        _this.partySize,
+        _this.rsvpStatus,
+        _this.replied);
+  }
 
   @override
   String toString() {
-    return 'GuestModel(inviteeId: $inviteeId, fullName: $fullName, firstName: $firstName, lastName: $lastName, whatsappNumber: $whatsappNumber, partySize: $partySize, rsvpStatus: $rsvpStatus, replied: $replied)';
+    final _this = this as GuestModel;
+    return 'GuestModel(inviteeId: ${_this.inviteeId}, fullName: ${_this.fullName}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, whatsappNumber: ${_this.whatsappNumber}, partySize: ${_this.partySize}, rsvpStatus: ${_this.rsvpStatus}, replied: ${_this.replied})';
   }
 }
 
@@ -1952,7 +2000,7 @@ class _$GuestModelCopyWithImpl<$Res> implements $GuestModelCopyWith<$Res> {
     Object? rsvpStatus = freezed,
     Object? replied = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(GuestModel(
       inviteeId: freezed == inviteeId
           ? _self.inviteeId
           : inviteeId // ignore: cast_nullable_to_non_nullable
@@ -2276,8 +2324,10 @@ class _GuestModel implements GuestModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, inviteeId, fullName, firstName,
-      lastName, whatsappNumber, partySize, rsvpStatus, replied);
+  int get hashCode {
+    return Object.hash(runtimeType, inviteeId, fullName, firstName, lastName,
+        whatsappNumber, partySize, rsvpStatus, replied);
+  }
 
   @override
   String toString() {
@@ -2386,27 +2436,32 @@ mixin _$HandlerModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as HandlerModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is HandlerModel &&
-            (identical(other.whatsappNumber, whatsappNumber) ||
-                other.whatsappNumber == whatsappNumber) &&
-            (identical(other.scanAccess, scanAccess) ||
-                other.scanAccess == scanAccess) &&
-            (identical(other.editEventAccess, editEventAccess) ||
-                other.editEventAccess == editEventAccess) &&
-            (identical(other.guestListAccess, guestListAccess) ||
-                other.guestListAccess == guestListAccess));
+            (identical(other.whatsappNumber, _this.whatsappNumber) ||
+                other.whatsappNumber == _this.whatsappNumber) &&
+            (identical(other.scanAccess, _this.scanAccess) ||
+                other.scanAccess == _this.scanAccess) &&
+            (identical(other.editEventAccess, _this.editEventAccess) ||
+                other.editEventAccess == _this.editEventAccess) &&
+            (identical(other.guestListAccess, _this.guestListAccess) ||
+                other.guestListAccess == _this.guestListAccess));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, whatsappNumber, scanAccess,
-      editEventAccess, guestListAccess);
+  int get hashCode {
+    final _this = this as HandlerModel;
+    return Object.hash(runtimeType, _this.whatsappNumber, _this.scanAccess,
+        _this.editEventAccess, _this.guestListAccess);
+  }
 
   @override
   String toString() {
-    return 'HandlerModel(whatsappNumber: $whatsappNumber, scanAccess: $scanAccess, editEventAccess: $editEventAccess, guestListAccess: $guestListAccess)';
+    final _this = this as HandlerModel;
+    return 'HandlerModel(whatsappNumber: ${_this.whatsappNumber}, scanAccess: ${_this.scanAccess}, editEventAccess: ${_this.editEventAccess}, guestListAccess: ${_this.guestListAccess})';
   }
 }
 
@@ -2440,7 +2495,7 @@ class _$HandlerModelCopyWithImpl<$Res> implements $HandlerModelCopyWith<$Res> {
     Object? editEventAccess = freezed,
     Object? guestListAccess = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(HandlerModel(
       whatsappNumber: freezed == whatsappNumber
           ? _self.whatsappNumber
           : whatsappNumber // ignore: cast_nullable_to_non_nullable
@@ -2692,8 +2747,10 @@ class _HandlerModel implements HandlerModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, whatsappNumber, scanAccess,
-      editEventAccess, guestListAccess);
+  int get hashCode {
+    return Object.hash(runtimeType, whatsappNumber, scanAccess, editEventAccess,
+        guestListAccess);
+  }
 
   @override
   String toString() {
