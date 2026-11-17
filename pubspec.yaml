@@ -94,6 +94,10 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 dependency_overrides:
   archive: ^3.4.10
+  # Patched copy of 0.2.2: Places SDK 5.x removed deprecated Place fields. Remove once
+  # flutter_google_places_sdk depends on flutter_google_places_sdk_android >= 0.3.0.
+  flutter_google_places_sdk_android:
+    path: packages/flutter_google_places_sdk_android
 
 flutter_launcher_icons:
   android: true

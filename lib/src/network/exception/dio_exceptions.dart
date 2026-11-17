@@ -37,6 +37,9 @@ abstract class DioExceptionHandler {
         throw ConnectionErrorException(e.requestOptions, message);
       case DioExceptionType.badCertificate:
         throw BadCertificateException(e.requestOptions, message);
+      case DioExceptionType.transformTimeout:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 }

@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kroot_app/features/cards/domain/model/confirm_card_preview_response/confirm_preview_card_response.dart';
 import 'package:kroot_app/features/cards/presentation/controller/cards_controller.dart';
+import 'package:kroot_app/features/event/presentation/controller/home_controller.dart';
 import 'package:kroot_app/gen/assets.gen.dart';
 import 'package:kroot_app/src/bottom_navigation_bar_provider.dart';
 import 'package:kroot_app/src/extensions/int_extension.dart';
@@ -32,7 +33,10 @@ class CardPreviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppbar(title:confirmPreviewCardResponse.category == null ? 'final_preview'.tr() : 'card_details'.tr()),
+      appBar: CustomAppbar(
+          title: confirmPreviewCardResponse.category == null
+              ? 'final_preview'.tr()
+              : 'card_details'.tr()),
       body: _CardPreviewScreenScreenContent(
           confirmPreviewCardResponse: confirmPreviewCardResponse),
     );
@@ -54,6 +58,9 @@ class _CardPreviewScreenScreenContentState
   @override
   void initState() {
     super.initState();
+    Future(() {
+      ref.read(homeControllerProvider.notifier).getUserEvents(page: 1);
+    });
   }
 
   @override

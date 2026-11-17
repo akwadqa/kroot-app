@@ -13,6 +13,14 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    // screen_protector skips the Kotlin plugin on AGP 9+ (expects built-in Kotlin),
+    // but this project uses android.builtInKotlin=false, so apply it explicitly.
+    if (project.name == "screen_protector") {
+        plugins.withId("com.android.library") {
+            pluginManager.apply("org.jetbrains.kotlin.android")
+        }
+    }
+
     project.evaluationDependsOn(":app")
 
     // توحيد اصدارات كوتلين لجميع المشاريع الجانبية "المكتبات"

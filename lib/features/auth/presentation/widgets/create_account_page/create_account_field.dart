@@ -106,7 +106,7 @@ class AppTextFormField extends StatelessWidget {
               prefixIcon: withIcon
                   ? Padding(
                       padding: EdgeInsets.symmetric(horizontal: 17.w),
-                      child: icon!.svg(),
+                      child: icon!.svg(fit: BoxFit.scaleDown),
                     )
                   : null,
               focusedBorder: OutlineInputBorder(

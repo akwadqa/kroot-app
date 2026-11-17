@@ -47,7 +47,7 @@ class HomePageSearchField extends StatelessWidget {
           ),
           prefixIcon: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Assets.icons.eventSearchIc.svg(),
+            child: Assets.icons.eventSearchIc.svg(fit: BoxFit.scaleDown),
           ),
 
           border: OutlineInputBorder(
