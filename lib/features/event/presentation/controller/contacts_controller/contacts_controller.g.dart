@@ -45,7 +45,7 @@ final class DeviceContactsProvider extends $FunctionalProvider<
   }
 }
 
-String _$deviceContactsHash() => r'e70494a1f734ba6957babf5d71d79074d740494c';
+String _$deviceContactsHash() => r'8ccf18c7bddb8d658f1186380f11ed3f326d8048';
 
 /// Contacts & guests state for one event flow.
 /// [eventId] == null -> create flow, otherwise -> update flow of that event.
@@ -96,7 +96,7 @@ final class ContactsControllerProvider
 }
 
 String _$contactsControllerHash() =>
-    r'2ccf577a09a75332078e83f7b5dfbc11906df86f';
+    r'be0b8ecbfbaac5712a81250b4450a64dfdc8ecde';
 
 /// Contacts & guests state for one event flow.
 /// [eventId] == null -> create flow, otherwise -> update flow of that event.

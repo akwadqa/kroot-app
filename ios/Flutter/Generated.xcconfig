@@ -3,7 +3,7 @@ FLUTTER_ROOT=/Users/akwad/Documents/flutter
 FLUTTER_APPLICATION_PATH=/Users/akwad/Desktop/flutter projects/kroot-app
 FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=/Users/akwad/Desktop/flutter projects/kroot-app/ios/Flutter/ephemeral/Packages/.packages/FlutterFramework
 COCOAPODS_PARALLEL_CODE_SIGN=true
-FLUTTER_TARGET=/Users/akwad/Desktop/flutter projects/kroot-app/lib/main.dart
+FLUTTER_TARGET=lib/main.dart
 FLUTTER_BUILD_DIR=build
 FLUTTER_BUILD_NAME=1.0.5
 FLUTTER_BUILD_NUMBER=11
@@ -11,6 +11,6 @@ EXCLUDED_ARCHS[sdk=iphonesimulator*]=i386
 EXCLUDED_ARCHS[sdk=iphoneos*]=armv7
 DART_DEFINES=RkxVVFRFUl9CVUlMRF9OQU1FPTEuMC41,RkxVVFRFUl9CVUlMRF9OVU1CRVI9MTE=,RkxVVFRFUl9WRVJTSU9OPTMuNTAuMA==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049YWIyOTEyMDM1ZQ==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049MzcxZjc3MjAyYQ==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xNC4w
 DART_OBFUSCATION=false
-TRACK_WIDGET_CREATION=true
+TRACK_WIDGET_CREATION=false
 TREE_SHAKE_ICONS=false
 PACKAGE_CONFIG=/Users/akwad/Desktop/flutter projects/kroot-app/.dart_tool/package_config.json

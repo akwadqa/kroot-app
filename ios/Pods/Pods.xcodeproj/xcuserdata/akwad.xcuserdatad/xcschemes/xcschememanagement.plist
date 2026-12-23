@@ -44,11 +44,6 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>flutter_contacts.xcscheme</key>
-		<dict>
-			<key>isShown</key>
-			<false/>
-		</dict>
 		<key>flutter_google_places_sdk_ios.xcscheme</key>
 		<dict>
 			<key>isShown</key>

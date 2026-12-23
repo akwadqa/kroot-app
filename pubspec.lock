@@ -74,13 +74,13 @@ packages:
     source: hosted
     version: "2.0.3"
   archive:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
       name: archive
-      sha256: cb6a278ef2dbb298455e1a713bda08524a175630ec643a242c399c932a0a1f7d
+      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.1"
+    version: "4.8.0"
   args:
     dependency: transitive
     description:
@@ -444,11 +444,12 @@ packages:
   excel:
     dependency: "direct main"
     description:
-      name: excel
-      sha256: "1a15327dcad260d5db21d1f6e04f04838109b39a2f6a84ea486ceda36e468780"
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.0.6"
+      path: "."
+      ref: "751dfc597c893a0b34eccfe6921f126e03a5c683"
+      resolved-ref: "751dfc597c893a0b34eccfe6921f126e03a5c683"
+      url: "https://github.com/justkawal/excel.git"
+    source: git
+    version: "5.0.0"
   fake_async:
     dependency: transitive
     description:
@@ -594,10 +595,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_contacts
-      sha256: "388d32cd33f16640ee169570128c933b45f3259bddbfae7a100bb49e5ffea9ae"
+      sha256: a423111f02cc368661d408895dc676eac7b928df0cc1ec63553f31c1cc195ebf
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.9+2"
+    version: "2.6.4"
   flutter_dotenv:
     dependency: "direct main"
     description:
@@ -900,14 +901,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "16.3.0"
-  google_fonts:
-    dependency: "direct main"
-    description:
-      name: google_fonts
-      sha256: ba03d03bcaa2f6cb7bd920e3b5027181db75ab524f8891c8bc3aa603885b8055
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.3.3"
   google_maps:
     dependency: transitive
     description:
@@ -1508,6 +1501,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.3"
+  posix:
+    dependency: transitive
+    description:
+      name: posix
+      sha256: "613646d076944f3acc125830af935b48d4b8a57a388691547bbfd25b434f4d63"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.5.4"
   pretty_dio_logger:
     dependency: "direct main"
     description:

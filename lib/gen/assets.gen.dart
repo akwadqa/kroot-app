@@ -26,8 +26,44 @@ class $AssetsFontsGen {
   /// File path: assets/fonts/Cairo-Regular.ttf
   String get cairoRegular => 'assets/fonts/Cairo-Regular.ttf';
 
+  /// File path: assets/fonts/Inter-Regular.ttf
+  String get interRegular => 'assets/fonts/Inter-Regular.ttf';
+
+  /// File path: assets/fonts/Inter-SemiBold.ttf
+  String get interSemiBold => 'assets/fonts/Inter-SemiBold.ttf';
+
+  /// File path: assets/fonts/NunitoSans-Bold.ttf
+  String get nunitoSansBold => 'assets/fonts/NunitoSans-Bold.ttf';
+
+  /// File path: assets/fonts/NunitoSans-SemiBold.ttf
+  String get nunitoSansSemiBold => 'assets/fonts/NunitoSans-SemiBold.ttf';
+
+  /// File path: assets/fonts/Poppins-Medium.ttf
+  String get poppinsMedium => 'assets/fonts/Poppins-Medium.ttf';
+
+  /// File path: assets/fonts/Rubik-Medium.ttf
+  String get rubikMedium => 'assets/fonts/Rubik-Medium.ttf';
+
+  /// File path: assets/fonts/Rubik-Regular.ttf
+  String get rubikRegular => 'assets/fonts/Rubik-Regular.ttf';
+
+  /// File path: assets/fonts/Rubik-SemiBold.ttf
+  String get rubikSemiBold => 'assets/fonts/Rubik-SemiBold.ttf';
+
   /// List of all assets
-  List<String> get values => [cairoBold, cairoMedium, cairoRegular];
+  List<String> get values => [
+        cairoBold,
+        cairoMedium,
+        cairoRegular,
+        interRegular,
+        interSemiBold,
+        nunitoSansBold,
+        nunitoSansSemiBold,
+        poppinsMedium,
+        rubikMedium,
+        rubikRegular,
+        rubikSemiBold
+      ];
 }
 
 class $AssetsIconsGen {

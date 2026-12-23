@@ -110,10 +110,12 @@ class _GuestListScreenState extends ConsumerState<GuestListScreen> {
       id: original.id,
       displayName: original.displayName,
       name: original.name,
-      phones:
-          original.phones.map((p) => Phone(p.number, label: p.label)).toList(),
-      emails:
-          original.emails.map((e) => Email(e.address, label: e.label)).toList(),
+      phones: original.phones
+          .map((p) => Phone(number: p.number, label: p.label))
+          .toList(),
+      emails: original.emails
+          .map((e) => Email(address: e.address, label: e.label))
+          .toList(),
     );
   }
 

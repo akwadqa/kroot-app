@@ -19,10 +19,18 @@ Duration? _noRetry(int retryCount, Object error) => null;
 /// Device contacts, fetched once and cached for the app lifetime.
 @Riverpod(keepAlive: true, retry: _noRetry)
 Future<List<Contact>> deviceContacts(Ref ref) async {
-  final granted = await FlutterContacts.requestPermission();
+  final status = await FlutterContacts.permissions.request(PermissionType.read);
+  final granted =
+      status == PermissionStatus.granted || status == PermissionStatus.limited;
   if (!granted) throw 'The permission has denied';
 
-  return FlutterContacts.getContacts(withProperties: true);
+  return FlutterContacts.getAll(
+    properties: {
+      ContactProperty.name,
+      ContactProperty.phone,
+      ContactProperty.email,
+    },
+  );
 }
 
 /// Contacts & guests state for one event flow.
@@ -61,7 +69,7 @@ class ContactsController extends _$ContactsController {
 
   List<GuestModel> toGuestModels() {
     return state.value!.selectedContacts.map((s) {
-      final nameParts = (s.contact.displayName).split(' ');
+      final nameParts = (s.contact.displayName ?? '').split(' ');
       final firstName = nameParts.isNotEmpty ? nameParts.first : null;
       final lastName =
           nameParts.length > 1 ? nameParts.sublist(1).join(' ') : null;
@@ -104,7 +112,7 @@ class ContactsController extends _$ContactsController {
 
     final query = search.toLowerCase();
     return contacts.where((c) {
-      final nameMatch = c.displayName.toLowerCase().contains(query);
+      final nameMatch = (c.displayName ?? '').toLowerCase().contains(query);
       final phoneMatch = c.phones.any((p) => p.number.contains(query));
       return nameMatch || phoneMatch;
     }).toList();
@@ -118,25 +126,32 @@ class ContactsController extends _$ContactsController {
       selectedList =
           selectedList.where((c) => c.contact.id != contact.id).toList();
     } else {
-      final code = contact.phones.first.number.startsWith('+') ||
-              contact.phones.first.number.replaceAll(' ', '').length > 11
-          ? contact.phones.first.number.replaceAll(' ', '').substring(1, 4)
-          : '974';
+      // A contact without a phone number can't be invited.
+      final rawNumber = contact.phones.firstOrNull?.number;
+      if (rawNumber == null || rawNumber.trim().isEmpty) return;
 
-      final number = contact.phones.first.number.startsWith('+') ||
-              contact.phones.first.number.replaceAll(' ', '').length > 11
-          ? contact.phones.first.number.replaceAll(' ', '').substring(4)
-          : contact.phones.first.number.startsWith('0')
-              ? contact.phones.first.number.replaceAll(' ', '').substring(1)
-              : contact.phones.first.number;
+      final cleanNumber = rawNumber.replaceAll(' ', '');
+      final isInternational =
+          rawNumber.startsWith('+') || cleanNumber.length > 11;
+
+      // Too short to hold a country code ("+" + 3 digits) and a number.
+      if (isInternational && cleanNumber.length <= 4) return;
+
+      final code = isInternational ? cleanNumber.substring(1, 4) : '974';
+
+      final number = isInternational
+          ? cleanNumber.substring(4)
+          : rawNumber.startsWith('0')
+              ? cleanNumber.substring(1)
+              : rawNumber;
 
       final newContact = Contact(
         id: contact.id,
         displayName: contact.displayName,
         name: contact.name,
-        phones: [Phone(number)],
+        phones: [Phone(number: number)],
         emails: contact.emails
-            .map((e) => Email(e.address, label: e.label))
+            .map((e) => Email(address: e.address, label: e.label))
             .toList(),
       );
 
@@ -174,9 +189,9 @@ class ContactsController extends _$ContactsController {
         final updatedContact = Contact(
           id: sc.contact.id,
           name: Name(first: firstName, last: lastName),
-          phones: [Phone(number.substring(3))],
+          phones: [Phone(number: number.substring(3))],
           emails: sc.contact.emails
-              .map((e) => Email(e.address, label: e.label))
+              .map((e) => Email(address: e.address, label: e.label))
               .toList(),
           displayName: "$firstName $lastName",
         );
@@ -227,7 +242,7 @@ class ContactsController extends _$ContactsController {
       final newContact = Contact(
         id: const Uuid().v4(),
         name: Name(first: firstName, last: lastName),
-        phones: [Phone(phoneNumber)],
+        phones: [Phone(number: phoneNumber)],
         displayName: "$firstName $lastName",
       );
 
@@ -251,10 +266,11 @@ class ContactsController extends _$ContactsController {
       final first = parts.isNotEmpty ? parts.first : '';
       final last = parts.length > 1 ? parts.sublist(1).join(' ') : '';
 
-      final contact = Contact()
-        ..displayName = fullName
-        ..name = Name(first: first, last: last)
-        ..phones = [Phone(g.whatsappNumber!.substring(4))];
+      final contact = Contact(
+        displayName: fullName,
+        name: Name(first: first, last: last),
+        phones: [Phone(number: g.whatsappNumber!.substring(4))],
+      );
 
       return SelectedContact(
         id: const Uuid().v4(),
@@ -283,18 +299,19 @@ class ContactsController extends _$ContactsController {
       }
 
       final number = g.whatsappNumber ?? "";
+      final contactId = const Uuid().v4();
 
       final contact = Contact(
-        id: const Uuid().v4(),
+        id: contactId,
         name: Name(first: first ?? "", last: last ?? ""),
-        phones: [Phone(number.substring(3))],
+        phones: [Phone(number: number.substring(3))],
         displayName: "${first ?? ''} ${last ?? ''}".trim(),
       );
 
       return SelectedContact(
         contact: contact,
         count: g.partySize ?? 0,
-        id: contact.id,
+        id: contactId,
         code: g.whatsappNumber!.substring(0, 3),
       );
     }).toList();
@@ -322,7 +339,7 @@ class ContactsController extends _$ContactsController {
           id: 'original',
           name: Name(first: first, last: last),
           displayName: '$first $last'.trim(),
-          phones: [Phone(number)],
+          phones: [Phone(number: number)],
         ),
       );
     }).toList();
@@ -339,8 +356,8 @@ class ContactsController extends _$ContactsController {
 
       return aNum == bNum &&
           a.count == b.count &&
-          a.contact.name.first == b.contact.name.first &&
-          a.contact.name.last == b.contact.name.last;
+          (a.contact.name?.first ?? '') == (b.contact.name?.first ?? '') &&
+          (a.contact.name?.last ?? '') == (b.contact.name?.last ?? '');
     }
 
     if (originalSelected.length != currentSelected.length) return true;
@@ -452,7 +469,7 @@ class ContactsController extends _$ContactsController {
         final contact = Contact(
           id: const Uuid().v4(),
           name: Name(first: firstName, last: lastName),
-          phones: [Phone(number)],
+          phones: [Phone(number: number)],
           displayName: "$firstName $lastName",
         );
 

@@ -11,4 +11,16 @@
 abstract final class FontFamily {
   /// Font family: Cairo
   static const String cairo = 'Cairo';
+
+  /// Font family: Inter
+  static const String inter = 'Inter';
+
+  /// Font family: NunitoSans
+  static const String nunitoSans = 'NunitoSans';
+
+  /// Font family: Poppins
+  static const String poppins = 'Poppins';
+
+  /// Font family: Rubik
+  static const String rubik = 'Rubik';
 }

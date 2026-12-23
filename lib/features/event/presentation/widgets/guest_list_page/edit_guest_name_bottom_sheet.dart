@@ -38,10 +38,10 @@ class _EditGuestNameBottomSheetState
   void initState() {
     super.initState();
     _firstNameController = TextEditingController(
-      text: widget.contact.contact.name.first,
+      text: widget.contact.contact.name?.first ?? '',
     );
     _lastNameController = TextEditingController(
-      text: widget.contact.contact.name.last,
+      text: widget.contact.contact.name?.last ?? '',
     );
     _codeController = TextEditingController(
       text:

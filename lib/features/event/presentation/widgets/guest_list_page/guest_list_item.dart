@@ -49,7 +49,8 @@ class GuestListItem extends StatelessWidget {
         icon: Icon(Icons.more_vert),
       ),
       title: Text(
-        '${contact.contact.name.first} ${contact.contact.name.last}',
+        '${contact.contact.name?.first ?? ''} '
+        '${contact.contact.name?.last ?? ''}',
         style: AppTextStyle.rubikRegular16.copyWith(color: AppColors.black),
       ),
       subtitle: Directionality(

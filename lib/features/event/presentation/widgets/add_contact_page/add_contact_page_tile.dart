@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_contacts/contact.dart';
+import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:kroot_app/features/event/presentation/controller/home_state.dart';
 import 'package:kroot_app/src/theme/app_colors.dart';
 import 'package:kroot_app/src/theme/app_text_style.dart';
@@ -22,7 +22,7 @@ class AddContactScreenTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(
-        contact.displayName,
+        contact.displayName ?? '',
         style: AppTextStyle.rubikRegular16.copyWith(color: AppColors.black),
       ),
       subtitle: Directionality(
