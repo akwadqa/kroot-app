@@ -12,6 +12,10 @@ class ProfileRemoteDataSource {
     try {
       final data = FormData.fromMap({'bundle': type, 'language': local});
 
+      print("----------");
+      print(type);
+      print("----------");
+
       final response = await _networkService.get(
         EndPoints.getPaymentLink,
         data: data,
